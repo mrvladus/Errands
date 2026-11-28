@@ -115,7 +115,7 @@ static void errands_sidebar_init(ErrandsSidebar *sidebar) {
   GType dnd_types[] = {ERRANDS_TYPE_TASK_ITEM};
   adw_sidebar_setup_drop_target(ADW_SIDEBAR(self->sidebar), GDK_ACTION_MOVE | GDK_ACTION_COPY, dnd_types,
                                 G_N_ELEMENTS(dnd_types));
-  g_signal_connect(self->sidebar, "drop", G_CALLBACK(on_drop_cb), NULL);
+  g_signal_connect(self->sidebar, "drop", G_CALLBACK(on_drop_cb), self);
 
   adw_sidebar_section_bind_model(self->task_lists_section, G_LIST_MODEL(task_lists_model),
                                  (AdwSidebarSectionCreateItemFunc)create_sidebar_task_list_item_create_func, NULL, NULL);
@@ -310,7 +310,7 @@ static void on_create_btn_clicked_cb(ErrandsSidebar *self, GtkButton *btn) {
 
 static gboolean on_drop_cb(AdwSidebar *self, guint index, const GValue *value, GdkDragAction preferred_action,
                            gpointer user_data) {
-  if (!G_VALUE_HOLDS(value, ERRANDS_TYPE_TASK_ITEM)) return FALSE;
+  if (!G_VALUE_HOLDS(value, ERRANDS_TYPE_TASK_ITEM) || index <= 2) return FALSE;
   ErrandsTaskItem *task = g_value_get_object(value);
   ErrandsTaskListItem *drop_list = errands_task_item_get_list(task);
   g_autoptr(ErrandsTaskListItem) list = g_list_model_get_item(G_LIST_MODEL(task_lists_model), index - 2);
