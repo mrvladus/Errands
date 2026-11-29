@@ -24,12 +24,6 @@ template $ErrandsTask: Box {
     drag-begin => $on_drag_begin_cb(template) not-swapped;
   }
 
-  DropTarget {
-    formats: "ErrandsTaskItem";
-    actions: move;
-    drop => $on_drop_cb(template) not-swapped;
-  }
-
   GestureClick {
     button: 1;
     released => $on_click_released_cb(template);
@@ -48,6 +42,12 @@ template $ErrandsTask: Box {
     styles [
       "card",
     ]
+
+    DropTarget {
+      formats: "ErrandsTaskItem";
+      actions: move;
+      drop => $on_drop_cb(template) not-swapped;
+    }
 
     // Title Box
     Box {
