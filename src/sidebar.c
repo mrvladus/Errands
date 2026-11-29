@@ -23,6 +23,7 @@
 #include <glib.h>
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
+#include <libical/ical.h>
 
 static gint sort_func(gconstpointer a, gconstpointer b, gpointer data);
 
@@ -310,8 +311,16 @@ static void on_create_btn_clicked_cb(ErrandsSidebar *self, GtkButton *btn) {
 
 static gboolean on_drop_cb(AdwSidebar *self, guint index, const GValue *value, GdkDragAction preferred_action,
                            gpointer user_data) {
-  if (!G_VALUE_HOLDS(value, ERRANDS_TYPE_TASK_ITEM) || index <= 2) return FALSE;
+  if (!G_VALUE_HOLDS(value, ERRANDS_TYPE_TASK_ITEM) || index < 1) return FALSE;
   ErrandsTaskItem *task = g_value_get_object(value);
+  // Set task due date as today
+  if (index == 1) {
+    g_message("Sidebar: DND: Set task as today: %s", errands_task_item_get_uid(task));
+    icaltimetype today = icaltime_today();
+    errands_task_item_set_dtend(task, &today);
+    on_sidebar_activated_cb(self, 1, NULL);
+    return TRUE;
+  }
   ErrandsTaskListItem *drop_list = errands_task_item_get_list(task);
   g_autoptr(ErrandsTaskListItem) list = g_list_model_get_item(G_LIST_MODEL(task_lists_model), index - 2);
   if (drop_list == list) return FALSE;
