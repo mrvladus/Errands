@@ -17,6 +17,7 @@ struct _ErrandsSettings {
   GObject parent_instance;
 
   gchar *settings_path;
+  guint save_timeout_id;
 
   // Properties
   gboolean maximized;
@@ -97,80 +98,121 @@ static void get_property(GObject *object, guint prop_id, GValue *value, GParamSp
   }
 }
 
-static void save(ErrandsSettings *self) {
-  g_autoptr(GKeyFile) file = g_key_file_new();
-
-  g_key_file_set_boolean(file, "app", "background", self->background);
-  g_key_file_set_boolean(file, "app", "startup", self->startup);
-  g_key_file_set_boolean(file, "window", "maximized", self->maximized);
-  g_key_file_set_integer(file, "window", "theme", self->theme);
-  g_key_file_set_integer(file, "window", "height", self->window_height);
-  g_key_file_set_integer(file, "window", "width", self->window_width);
-  g_key_file_set_integer(file, "task_list", "sort_by", self->sort_by);
-  g_key_file_set_integer(file, "task_list", "sort_order", self->sort_order);
-  g_key_file_set_boolean(file, "task_list", "show_cancelled", self->show_cancelled);
-  g_key_file_set_boolean(file, "task_list", "show_completed", self->show_completed);
-  g_key_file_set_string(file, "task_list", "last_list_uid", self->last_list_uid);
-  g_key_file_set_string_list(file, "task_list", "tags", (const gchar *const *)self->tags,
-                             self->tags ? g_strv_length(self->tags) : 0);
-  g_key_file_set_boolean(file, "sync", "enabled", self->sync_enabled);
-  g_key_file_set_integer(file, "sync", "interval", self->sync_interval);
-  g_key_file_set_string(file, "sync", "url", self->sync_url);
-  g_key_file_set_string(file, "sync", "username", self->sync_username);
-
-  g_autoptr(GError) error = NULL;
-  if (!g_key_file_save_to_file(file, self->settings_path, &error))
-    g_warning("Settings: Failed to save settings: %s", error->message);
-}
-
 static void set_property(GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec) {
   ErrandsSettings *self = ERRANDS_SETTINGS(object);
+  gboolean changed = FALSE;
   switch (prop_id) {
-  case PROP_MAXIMIZED: self->maximized = g_value_get_boolean(value); break;
-  case PROP_SHOW_COMPLETED: self->show_completed = g_value_get_boolean(value); break;
-  case PROP_SHOW_CANCELLED: self->show_cancelled = g_value_get_boolean(value); break;
-  case PROP_BACKGROUND: self->background = g_value_get_boolean(value); break;
-  case PROP_STARTUP: self->startup = g_value_get_boolean(value); break;
-  case PROP_SYNC: self->sync_enabled = g_value_get_boolean(value); break;
+  case PROP_MAXIMIZED: {
+    gboolean new_value = g_value_get_boolean(value);
+    if (self->maximized == new_value) break;
+    self->maximized = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_SHOW_COMPLETED: {
+    gboolean new_value = g_value_get_boolean(value);
+    if (self->show_completed == new_value) break;
+    self->show_completed = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_SHOW_CANCELLED: {
+    gboolean new_value = g_value_get_boolean(value);
+    if (self->show_cancelled == new_value) break;
+    self->show_cancelled = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_BACKGROUND: {
+    gboolean new_value = g_value_get_boolean(value);
+    if (self->background == new_value) break;
+    self->background = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_STARTUP: {
+    gboolean new_value = g_value_get_boolean(value);
+    if (self->startup == new_value) break;
+    self->startup = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_SYNC: {
+    gboolean new_value = g_value_get_boolean(value);
+    if (self->sync_enabled == new_value) break;
+    self->sync_enabled = new_value;
+    changed = TRUE;
+  } break;
 
   case PROP_THEME: {
-    self->theme = g_value_get_int(value);
-    if (self->theme == 2) self->theme = 4;
+    gint new_value = g_value_get_int(value);
+    new_value = new_value == 2 ? 4 : new_value;
+    if (new_value == self->theme) break;
+    self->theme = new_value;
+    changed = TRUE;
   } break;
-  case PROP_SORT_BY: self->sort_by = g_value_get_int(value); break;
-  case PROP_SORT_ORDER: self->sort_order = g_value_get_int(value); break;
-  case PROP_SYNC_INTERVAL: self->sync_interval = g_value_get_int(value); break;
-  case PROP_WINDOW_WIDTH: self->window_width = g_value_get_int(value); break;
-  case PROP_WINDOW_HEIGHT: self->window_height = g_value_get_int(value); break;
+  case PROP_SORT_BY: {
+    gint new_value = g_value_get_int(value);
+    if (new_value == self->sort_by) break;
+    self->sort_by = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_SORT_ORDER: {
+    gint new_value = g_value_get_int(value);
+    if (new_value == self->sort_order) break;
+    self->sort_order = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_SYNC_INTERVAL: {
+    gint new_value = g_value_get_int(value);
+    if (new_value == self->sync_interval) break;
+    self->sync_interval = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_WINDOW_WIDTH: {
+    gint new_value = g_value_get_int(value);
+    if (new_value == self->window_width) break;
+    self->window_width = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_WINDOW_HEIGHT: {
+    gint new_value = g_value_get_int(value);
+    if (new_value == self->window_height) break;
+    self->window_height = new_value;
+    changed = TRUE;
+  } break;
 
   case PROP_LAST_LIST_UID: {
-    g_clear_pointer(&self->last_list_uid, g_free);
     const char *last_list_uid = g_value_get_string(value);
+    if (g_strcmp0(last_list_uid, self->last_list_uid) == 0) break;
+    g_clear_pointer(&self->last_list_uid, g_free);
     self->last_list_uid = g_strdup(last_list_uid ? last_list_uid : "");
+    changed = TRUE;
   } break;
   case PROP_SYNC_URL: {
-    g_clear_pointer(&self->sync_url, g_free);
     const char *sync_url = g_value_get_string(value);
+    if (g_strcmp0(sync_url, self->sync_url) == 0) break;
+    g_clear_pointer(&self->sync_url, g_free);
     self->sync_url = g_strdup(sync_url ? sync_url : "");
+    changed = TRUE;
   } break;
   case PROP_SYNC_USERNAME: {
-    g_clear_pointer(&self->sync_username, g_free);
     const char *sync_username = g_value_get_string(value);
+    if (g_strcmp0(sync_username, self->sync_username) == 0) break;
+    g_clear_pointer(&self->sync_username, g_free);
     self->sync_username = g_strdup(sync_username ? sync_username : "");
+    changed = TRUE;
   } break;
   case PROP_SYNC_PASSWORD: {
     const char *sync_password = g_value_get_string(value);
     secret_password_store_sync(&SECRET_SCHEMA, SECRET_COLLECTION_DEFAULT, "Errands CalDAV credentials",
                                sync_password ? sync_password : "", NULL, NULL, "account", "CalDAV", NULL);
+    changed = TRUE;
   } break;
   case PROP_TAGS: {
     g_clear_pointer(&self->tags, g_strfreev);
     self->tags = g_value_get_pointer(value);
+    changed = TRUE;
   } break;
 
   default: G_OBJECT_WARN_INVALID_PROPERTY_ID(object, prop_id, pspec); break;
   }
-  g_idle_add(G_SOURCE_FUNC(save), self);
+  if (changed) save(self);
 }
 
 static void finalize(GObject *gobject) {
@@ -256,6 +298,43 @@ static void errands_settings_init(ErrandsSettings *self) {
 }
 
 // --- PRIVATE --- //
+
+static gboolean save_timeout_cb(gpointer user_data) {
+  ErrandsSettings *self = ERRANDS_SETTINGS(user_data);
+  self->save_timeout_id = 0;
+
+  g_autoptr(GKeyFile) file = g_key_file_new();
+
+  g_key_file_set_boolean(file, "app", "background", self->background);
+  g_key_file_set_boolean(file, "app", "startup", self->startup);
+  g_key_file_set_boolean(file, "window", "maximized", self->maximized);
+  g_key_file_set_integer(file, "window", "theme", self->theme);
+  g_key_file_set_integer(file, "window", "height", self->window_height);
+  g_key_file_set_integer(file, "window", "width", self->window_width);
+  g_key_file_set_integer(file, "task_list", "sort_by", self->sort_by);
+  g_key_file_set_integer(file, "task_list", "sort_order", self->sort_order);
+  g_key_file_set_boolean(file, "task_list", "show_cancelled", self->show_cancelled);
+  g_key_file_set_boolean(file, "task_list", "show_completed", self->show_completed);
+  g_key_file_set_string(file, "task_list", "last_list_uid", self->last_list_uid);
+  g_key_file_set_string_list(file, "task_list", "tags", (const gchar *const *)self->tags,
+                             self->tags ? g_strv_length(self->tags) : 0);
+  g_key_file_set_boolean(file, "sync", "enabled", self->sync_enabled);
+  g_key_file_set_integer(file, "sync", "interval", self->sync_interval);
+  g_key_file_set_string(file, "sync", "url", self->sync_url);
+  g_key_file_set_string(file, "sync", "username", self->sync_username);
+
+  g_autoptr(GError) error = NULL;
+  if (!g_key_file_save_to_file(file, self->settings_path, &error))
+    g_warning("Settings: Failed to save settings: %s", error->message);
+
+  g_message("Settings: Saved");
+  return G_SOURCE_REMOVE;
+}
+
+static void save(ErrandsSettings *self) {
+  if (self->save_timeout_id) g_source_remove(self->save_timeout_id);
+  self->save_timeout_id = g_timeout_add_full(G_PRIORITY_DEFAULT, 500, save_timeout_cb, g_object_ref(self), g_object_unref);
+}
 
 static void load_user(ErrandsSettings *self) {
   g_message("Settings: Loading user configuration '%s'", self->settings_path);
