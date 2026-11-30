@@ -60,6 +60,15 @@
     <display_length compare="ge">360</display_length>
   </requires>
   <releases>
+    <release version="51.2.8" date="2026-11-30">
+        <description translate="no">
+            <ul>
+                <li
+                    >Dragging task onto Today sidebar item now sets its due date as today</li>
+                <li>Fixed disk usage</li>
+            </ul>
+        </description>
+    </release>
     <release version="51.2.7" date="2026-11-28">
         <description translate="no">
             <ul>
