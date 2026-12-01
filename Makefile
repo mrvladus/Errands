@@ -110,10 +110,12 @@ PKG_CONFIG_LIBS = "libadwaita-1 >= 1.10.0" \
 				  libportal-gtk4 \
 				  libedataserver-1.2 \
 				  libecal-2.0 \
-				  "libical >= 4.0.0" \
 				  goa-1.0
+
 LDFLAGS     ?=
-ALL_LDFLAGS += $(LDFLAGS) -lm `pkg-config --libs $(PKG_CONFIG_LIBS)`
+ALL_LDFLAGS += $(LDFLAGS) -L$(BUILD_DIR) \
+			   `pkg-config --libs $(PKG_CONFIG_LIBS)` \
+			   -lm
 CFLAGS      ?=
 ALL_CFLAGS  += $(CFLAGS) \
 			-MMD -MP -std=c11 \
@@ -124,6 +126,32 @@ ALL_CFLAGS  += $(CFLAGS) \
 			-DRESOURCE_PATH='"$(RESOURCE_PATH)"' \
 			-DLOCALE_DIR='"$(localedir)"' \
 			-DG_LOG_DOMAIN='"Errands"'
+
+# ---------- Bundled libraries ---------- #
+
+# --- libical --- #
+
+# LIBICAL             = $(BUILD_DIR)/libical.a
+# LIBICAL_VERSION     = 4.0.8
+# LIBICAL_CMAKE_FLAGS = -DCMAKE_BUILD_TYPE=Release \
+# 						-DLIBICAL_STATIC=True \
+# 						-DLIBICAL_GLIB=False \
+# 					    -DLIBICAL_CXX_BINDINGS=False \
+# 						-DLIBICAL_JAVA_BINDINGS=False \
+# 						-DLIBICAL_GOBJECT_INTROSPECTION=False \
+# 						-DLIBICAL_BUILD_DOCS=False \
+# 						-DLIBICAL_GLIB_BUILD_DOCS=False \
+# 						-DLIBICAL_GLIB_VAPI=False \
+# 						-DLIBICAL_BUILD_TESTING=False \
+# 						-DLIBICAL_BUILD_EXAMPLES=False
+#
+# $(LIBICAL):
+# 	if [ ! -d "$(BUILD_DIR)/libical" ]; then \
+# 	    git clone --branch v$(LIBICAL_VERSION) --depth 1 https://github.com/libical/libical $(BUILD_DIR)/libical ; \
+#     fi
+# 	cd $(BUILD_DIR)/libical && mkdir -p build && cd build && cmake $(LIBICAL_CMAKE_FLAGS) .. && make -j$(shell nproc)
+# 	cp $(BUILD_DIR)/libical/build/lib/libical.a $(LIBICAL)
+
 
 # --- Resources targets --- #
 
