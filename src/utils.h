@@ -37,6 +37,12 @@
 // Generate random seed
 #define RANDOM_SEED() srand((unsigned int)(TIME_NOW ^ getpid()));
 
+#define errands_util_replace_string(str_p, new_str)                                                                              \
+  do {                                                                                                                           \
+    g_clear_pointer((str_p), g_free);                                                                                            \
+    *(str_p) = g_strdup((new_str));                                                                                              \
+  } while (0)
+
 // This is temporary buffer for printing formatted strings.
 // If you need to get formatted string but not wanting to use malloc, use this.
 // Default size is 8192 bytes. You can change it by defining TB_TMP_STR_BUFFER_SIZE.

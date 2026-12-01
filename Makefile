@@ -108,7 +108,6 @@ PKG_CONFIG_LIBS = "libadwaita-1 >= 1.10.0" \
 				  gtksourceview-5 \
 				  libsecret-1 \
 				  libportal-gtk4 \
-				  libedataserver-1.2 \
 				  libecal-2.0 \
 				  goa-1.0
 

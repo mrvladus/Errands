@@ -4,6 +4,7 @@
 #include "settings.h"
 #include "config.h"
 #include "glib.h"
+#include "utils.h"
 
 #include <libsecret/secret.h>
 
@@ -180,22 +181,19 @@ static void set_property(GObject *object, guint prop_id, const GValue *value, GP
   case PROP_LAST_LIST_UID: {
     const char *last_list_uid = g_value_get_string(value);
     if (g_strcmp0(last_list_uid, self->last_list_uid) == 0) break;
-    g_clear_pointer(&self->last_list_uid, g_free);
-    self->last_list_uid = g_strdup(last_list_uid ? last_list_uid : "");
+    errands_util_replace_string(&self->last_list_uid, last_list_uid ? last_list_uid : "");
     changed = TRUE;
   } break;
   case PROP_SYNC_URL: {
     const char *sync_url = g_value_get_string(value);
     if (g_strcmp0(sync_url, self->sync_url) == 0) break;
-    g_clear_pointer(&self->sync_url, g_free);
-    self->sync_url = g_strdup(sync_url ? sync_url : "");
+    errands_util_replace_string(&self->sync_url, sync_url ? sync_url : "");
     changed = TRUE;
   } break;
   case PROP_SYNC_USERNAME: {
     const char *sync_username = g_value_get_string(value);
     if (g_strcmp0(sync_username, self->sync_username) == 0) break;
-    g_clear_pointer(&self->sync_username, g_free);
-    self->sync_username = g_strdup(sync_username ? sync_username : "");
+    errands_util_replace_string(&self->sync_username, sync_username ? sync_username : "");
     changed = TRUE;
   } break;
   case PROP_SYNC_PASSWORD: {
@@ -333,7 +331,7 @@ static gboolean save_timeout_cb(gpointer user_data) {
 
 static void save(ErrandsSettings *self) {
   if (self->save_timeout_id) g_source_remove(self->save_timeout_id);
-  self->save_timeout_id = g_timeout_add_full(G_PRIORITY_DEFAULT, 500, save_timeout_cb, g_object_ref(self), g_object_unref);
+  self->save_timeout_id = g_timeout_add(500, save_timeout_cb, self);
 }
 
 static void load_user(ErrandsSettings *self) {
