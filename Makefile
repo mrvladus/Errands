@@ -38,15 +38,15 @@ BUILD_DIR        ?= _build
 
 DEVEL ?= FALSE
 ifeq ($(DEVEL),TRUE)
-	APP_ID = io.github.mrvladus.List.Devel
+	APP_ID        = io.github.mrvladus.List.Devel
 	RESOURCE_PATH = /io/github/mrvladus/Errands/Devel
-	ALL_CFLAGS  += -Wall -g -fno-omit-frame-pointer
-	ALL_LDFLAGS +=
+	ALL_CFLAGS   += -Wall -g -fno-omit-frame-pointer
+	ALL_LDFLAGS  +=
 else
-	APP_ID = io.github.mrvladus.List
+	APP_ID        = io.github.mrvladus.List
 	RESOURCE_PATH = /io/github/mrvladus/Errands
-	ALL_CFLAGS += -O3 -flto -fomit-frame-pointer
-	ALL_LDFLAGS += -O3 -flto
+	ALL_CFLAGS   += -O3 -flto -fomit-frame-pointer
+	ALL_LDFLAGS  += -O3 -flto
 endif
 
 # --- Installation directories --- #
