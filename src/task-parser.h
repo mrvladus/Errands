@@ -34,7 +34,9 @@ static inline ErrandsTaskParser *errands_task_parser_parse(const char *text) {
 
   g_autoptr(GRegex) re_tags = g_regex_new("##(\\S+)", 0, 0, NULL);
   g_autoptr(GRegex) re_priority = g_regex_new("#p([0-9])\\b", 0, 0, NULL);
-  g_autoptr(GRegex) re_ws = g_regex_new("\\s+", 0, 0, NULL);
+  g_autoptr(GRegex) re_hspace = g_regex_new("\\h+", 0, 0, NULL);
+  g_autoptr(GRegex) re_line_ws = g_regex_new("\\h*\\r?\\n\\h*", 0, 0, NULL);
+  g_autoptr(GRegex) re_newlines = g_regex_new("\\n{3,}", 0, 0, NULL);
 
   // Priority: #pN (N = 0..9), last one wins
   GMatchInfo *mi = NULL;
@@ -63,14 +65,19 @@ static inline ErrandsTaskParser *errands_task_parser_parse(const char *text) {
   }
   g_match_info_free(mi);
 
-  // Strip tags, then normalize whitespace
+  // Strip tags, then normalize horizontal spaces and excessive blank lines
   gchar *s2 = g_regex_replace_literal(re_tags, s1, -1, 0, "", 0, NULL);
-  gchar *clean = g_regex_replace_literal(re_ws, s2, -1, 0, " ", 0, NULL);
+  gchar *s3 = g_regex_replace_literal(re_hspace, s2, -1, 0, " ", 0, NULL);
+  gchar *s4 = g_regex_replace_literal(re_line_ws, s3, -1, 0, "\n", 0, NULL);
+  gchar *clean = g_regex_replace_literal(re_newlines, s4, -1, 0, "\n\n", 0, NULL);
+
   g_strstrip(clean);
   p->text = *clean ? clean : (g_free(clean), NULL);
 
   g_free(s1);
   g_free(s2);
+  g_free(s3);
+  g_free(s4);
 
   return p;
 }

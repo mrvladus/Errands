@@ -24,18 +24,19 @@
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
 #include <libical/ical.h>
+#include <stdio.h>
 
 static void on_setup_item_cb(GtkSignalListItemFactory *self, GtkListItem *list_item);
 static void on_bind_item_cb(GtkSignalListItemFactory *self, GtkListItem *list_item);
 static void on_unbind_item_cb(GtkSignalListItemFactory *self, GtkListItem *list_item);
 
-static void on_task_list_entry_activated_cb(ErrandsTaskList *self);
-static void on_task_list_entry_text_changed_cb(ErrandsTaskList *self);
+static void on_buffer_changed_cb(ErrandsTaskList *self, GtkTextBuffer *buffer);
 static void on_task_list_search_cb(ErrandsTaskList *self, GtkSearchEntry *entry);
 static void on_listview_activate_cb(GtkListView *list_view, guint position);
 static void on_show_properties_toggled_cb(ErrandsTaskList *self);
 
 static void on_focus_entry_action_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
+static void on_action_add_task_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
 static void on_action_export_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
 static void on_action_print_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
 static void on_action_rename_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
@@ -88,21 +89,21 @@ static void errands_task_list_class_init(ErrandsTaskListClass *klass) {
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, search_bar);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, search_entry);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, entry_box);
-  gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, entry);
+  gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, text_view);
+  gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, buffer);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, entry_apply_btn);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, scrl);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, list_view);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, sidebar_btn);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, overlay_split_view);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTaskList, properties);
-  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_task_list_entry_activated_cb);
-  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_task_list_entry_text_changed_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_task_list_search_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_listview_activate_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_setup_item_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_bind_item_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_unbind_item_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_show_properties_toggled_cb);
+  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_buffer_changed_cb);
 }
 
 static GListModel *task_children_func(gpointer item, gpointer user_data) {
@@ -113,6 +114,8 @@ static void errands_task_list_init(ErrandsTaskList *self) {
   gtk_widget_init_template(GTK_WIDGET(self));
 
   GSimpleActionGroup *ag = errands_add_action_group(self, "task-list");
+  self->add_task_action = errands_add_action(ag, "add-task", on_action_add_task_cb, self, NULL);
+  g_simple_action_set_enabled(self->add_task_action, FALSE);
   errands_add_action(ag, "focus-entry", on_focus_entry_action_cb, self, NULL);
   errands_add_action(ag, "rename", on_action_rename_cb, self, NULL);
   errands_add_action(ag, "print", on_action_print_cb, self, NULL);
@@ -295,8 +298,35 @@ static void on_unbind_item_cb(GtkSignalListItemFactory *self, GtkListItem *list_
 
 // ---------- ACTIONS ---------- //
 
+static void on_action_add_task_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self) {
+  if (!self->item) return;
+  // Get text
+  const char *new_text = NULL;
+  g_object_get(self->buffer, "text", &new_text, NULL);
+  g_autofree gchar *stripped = g_strstrip(g_strdup(new_text));
+  const char *list_uid = self->item->uid;
+  if (g_str_equal(stripped, "") || g_str_equal(list_uid, "")) return;
+
+  g_autoptr(ErrandsTaskParser) p = errands_task_parser_parse(stripped);
+  g_autoptr(ErrandsTaskItem) task = (ErrandsTaskItem *)errands_task_list_item_create_task(self->item, NULL, p->text);
+  if (p->priority > 0) errands_task_item_set_priority(task, p->priority);
+  for_range(i, 0, p->tags->len) {
+    gchar *tag = g_ptr_array_index(p->tags, i);
+    errands_task_item_add_tag(task, tag);
+  }
+
+  // Reset text
+  g_object_set(self->buffer, "text", "", NULL);
+  // Update UI
+  errands_sidebar_task_list_update_counter(list_uid);
+  errands_sidebar_update_filter_rows();
+  g_message("Task List: Add task '%s' to task list '%s'", errands_task_item_get_uid(task), list_uid);
+  errands_task_list_update(self);
+  gtk_list_view_scroll_to(GTK_LIST_VIEW(self->list_view), 0, 0, NULL);
+}
+
 static void on_focus_entry_action_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self) {
-  gtk_widget_grab_focus(self->entry);
+  gtk_widget_grab_focus(self->text_view);
 }
 
 static void on_action_export_finish_cb(GObject *obj, GAsyncResult *res, gpointer user_data) {
@@ -611,36 +641,10 @@ void errands_task_list_filter(ErrandsTaskList *self, GtkFilterChange change) {
 
 // ---------- CALLBACKS ---------- //
 
-static void on_task_list_entry_activated_cb(ErrandsTaskList *self) {
-  if (!self->item) return;
-  // Get text
-  const char *text = gtk_editable_get_text(GTK_EDITABLE(self->entry));
-  g_autofree gchar *dup = g_strdup(text);
-  const char *stripped = g_strstrip(dup);
-  const char *list_uid = self->item->uid;
-  if (g_str_equal(stripped, "") || g_str_equal(list_uid, "")) return;
-
-  g_autoptr(ErrandsTaskParser) p = errands_task_parser_parse(stripped);
-  g_autoptr(ErrandsTaskItem) task = (ErrandsTaskItem *)errands_task_list_item_create_task(self->item, NULL, p->text);
-  if (p->priority > 0) errands_task_item_set_priority(task, p->priority);
-  for_range(i, 0, p->tags->len) {
-    gchar *tag = g_ptr_array_index(p->tags, i);
-    errands_task_item_add_tag(task, tag);
-  }
-
-  // Reset text
-  g_object_set(self->entry, "text", "", NULL);
-  // Update UI
-  errands_sidebar_task_list_update_counter(list_uid);
-  errands_sidebar_update_filter_rows();
-  g_message("Task List: Add task '%s' to task list '%s'", errands_task_item_get_uid(task), list_uid);
-  errands_task_list_update(self);
-  gtk_list_view_scroll_to(GTK_LIST_VIEW(self->list_view), 0, 0, NULL);
-}
-
-static void on_task_list_entry_text_changed_cb(ErrandsTaskList *self) {
-  const char *text = gtk_editable_get_text(GTK_EDITABLE(self->entry));
-  gtk_widget_set_sensitive(self->entry_apply_btn, text && !g_str_equal(text, ""));
+static void on_buffer_changed_cb(ErrandsTaskList *self, GtkTextBuffer *buffer) {
+  const char *text = NULL;
+  g_object_get(buffer, "text", &text, NULL);
+  g_simple_action_set_enabled(self->add_task_action, text && !g_str_equal(text, ""));
 }
 
 static void on_task_list_search_cb(ErrandsTaskList *self, GtkSearchEntry *entry) {

@@ -222,47 +222,40 @@ template $ErrandsTaskList: Adw.BreakpointBin {
               "toolbar",
             ]
 
-            //             ToggleButton multiline_toggle_btn {
-            //               icon-name: "errands-multiline-symbolic";
-            //               tooltip-text: _("Toggle Multiline Input");
-            //               valign: end;
-            //             }
-            //
-            //             TextView {
-            //               visible: bind multiline_toggle_btn.active;
-            //               hexpand: true;
-            //               top-margin: 6;
-            //               bottom-margin: 6;
-            //               left-margin: 6;
-            //               right-margin: 6;
-            //               height-request: 100;
-            //
-            //               buffer: TextBuffer {
-            //                 text: bind entry.text bidirectional;
-            //               };
-            //
-            //               styles [
-            //                 "card",
-            //               ]
-            //             }
-            Entry entry {
-              placeholder-text: _("Add Task");
-              tooltip-text: _("Add Task (Ctrl+N)");
-              hexpand: true;
-              secondary-icon-name: "errands-question-symbolic";
-              secondary-icon-tooltip-markup: _(
-                "<b>Inline properties syntax:</b>\n\n<b>##tag</b>  Add tag.\n<b>#pN</b>     Set priority. <b>N</b> is number in range <b>0..9</b>."
-              );
-              // visible: bind multiline_toggle_btn.active inverted;
-              activate => $on_task_list_entry_activated_cb(template);
-              changed => $on_task_list_entry_text_changed_cb(template);
+            ScrolledWindow {
+              max-content-height: 150;
+              propagate-natural-height: true;
+              vscrollbar-policy: external;
 
-              ShortcutController {
-                scope: global;
+              styles [
+                "task-entry",
+              ]
 
-                Shortcut {
-                  trigger: "<Control>N";
-                  action: "action(task-list.focus-entry)";
+              TextView text_view {
+                tooltip-markup: _(
+                  "<i>Ctrl+Return</i> - Insert new line\n\n<b>Inline properties syntax:</b>\n\n<b>##tag</b>  Add tag.\n<b>#pN</b>     Set priority. <b>N</b> is number in range <b>0..9</b>."
+                );
+                hexpand: true;
+                top-margin: 8;
+                bottom-margin: 6;
+                left-margin: 6;
+                right-margin: 6;
+
+                buffer: TextBuffer buffer {
+                  changed => $on_buffer_changed_cb(template);
+                };
+
+                styles [
+                  "task-entry",
+                ]
+
+                ShortcutController {
+                  scope: local;
+
+                  Shortcut {
+                    trigger: "Return";
+                    action: "action(task-list.add-task)";
+                  }
                 }
               }
             }
@@ -270,23 +263,13 @@ template $ErrandsTaskList: Adw.BreakpointBin {
             Button entry_apply_btn {
               icon-name: "errands-select-symbolic";
               valign: end;
-              tooltip-text: _("Add Task (Ctrl+Return)");
-              sensitive: false;
-              clicked => $on_task_list_entry_activated_cb(template);
+              tooltip-text: _("Add Task");
+              action-name: "task-list.add-task";
 
               styles [
                 "circular",
                 "suggested-action",
               ]
-
-              ShortcutController {
-                scope: global;
-
-                Shortcut {
-                  trigger: "<Control>Return";
-                  action: "activate";
-                }
-              }
             }
           }
         };

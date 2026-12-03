@@ -29,7 +29,8 @@ struct _ErrandsTaskList {
   GtkWidget *search_bar;
   GtkWidget *search_entry;
   GtkWidget *entry_box;
-  GtkWidget *entry;
+  GtkWidget *text_view;
+  GtkTextBuffer *buffer;
   GtkWidget *entry_apply_btn;
   GtkWidget *scrl;
   GtkWidget *list_view;
@@ -48,6 +49,8 @@ struct _ErrandsTaskList {
   GtkTreeListRowSorter *tree_sorter;
   GtkFilter *tree_filter;
   GtkFilterListModel *tree_filter_model;
+
+  GSimpleAction *add_task_action;
 
   ErrandsTaskListItem *item;
   ErrandsTaskListPage page;
