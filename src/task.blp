@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Zlib
 using Gtk 4.0;
 using Adw 1;
+using Gdk 4.0;
 
 template $ErrandsTask: Box {
   spacing: 6;
@@ -24,11 +25,6 @@ template $ErrandsTask: Box {
     drag-begin => $on_drag_begin_cb(template) not-swapped;
   }
 
-  GestureClick {
-    button: 1;
-    released => $on_click_released_cb(template);
-  }
-
   TreeExpander expander {
     valign: center;
     tooltip-text: _("Expand Sub-Tasks");
@@ -37,7 +33,6 @@ template $ErrandsTask: Box {
 
   Box card {
     orientation: vertical;
-    tooltip-text: _("Open Properties");
 
     styles [
       "card",
@@ -90,6 +85,16 @@ template $ErrandsTask: Box {
         orientation: vertical;
         valign: center;
         spacing: 0;
+        tooltip-text: _("Open Properties");
+
+        cursor: Gdk.Cursor {
+          name: "pointer";
+        };
+
+        GestureClick {
+          button: 1;
+          released => $on_click_released_cb(template);
+        }
 
         Label title {
           hexpand: true;
@@ -304,17 +309,58 @@ template $ErrandsTask: Box {
     // Sub Entry
     Revealer sub_entry_revealer {
       reveal-child: bind sub_toggle_btn.active;
-      // Sub-Tasks Entry
-      Entry sub_entry {
+      vexpand: true;
+
+      Box {
+        focusable: true;
         margin-start: 6;
         margin-end: 6;
         margin-bottom: 6;
-        placeholder-text: _("Add Sub-Task");
-        activate => $on_sub_task_entry_activated_cb(template) not-swapped;
+        spacing: 6;
 
-        styles [
-          "sub-entry",
-        ]
+        TextView text_view {
+          tooltip-markup: _(
+            "Add new Sub-Task.\n\n<i>Ctrl+Return</i> - Insert new line.\n\n<b>Inline properties syntax:</b>\n\n<b>##tag</b>  Add tag.\n<b>#pN</b>     Set priority. <b>N</b> is number in range <b>0..9</b>."
+          );
+          hexpand: true;
+          top-margin: 8;
+          bottom-margin: 6;
+          left-margin: 6;
+          right-margin: 6;
+
+          buffer: TextBuffer buffer {
+            changed => $on_buffer_changed_cb(template);
+          };
+
+          styles [
+            "task-entry",
+          ]
+
+          GestureClick {
+            released => $on_textview_clicked_cb(template);
+          }
+
+          ShortcutController {
+            scope: local;
+
+            Shortcut {
+              trigger: "Return";
+              action: "action(task.add-task)";
+            }
+          }
+        }
+
+        Button entry_apply_btn {
+          icon-name: "errands-select-symbolic";
+          valign: end;
+          tooltip-text: _("Add Task");
+          action-name: "task.add-task";
+
+          styles [
+            "circular",
+            "suggested-action",
+          ]
+        }
       }
     }
   }

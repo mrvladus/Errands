@@ -32,10 +32,12 @@ static void on_tags_action_cb(GSimpleAction *action, GVariant *param, ErrandsTas
 static void on_cancel_action_cb(GSimpleAction *action, GVariant *param, ErrandsTask *self);
 static void on_delete_action_cb(GSimpleAction *action, GVariant *param, ErrandsTask *self);
 static void on_export_action_cb(GSimpleAction *action, GVariant *param, ErrandsTask *self);
+static void on_add_task_action_cb(GSimpleAction *action, GVariant *param, ErrandsTask *self);
 
 // Callbacks
+static void on_buffer_changed_cb(ErrandsTask *self, GtkTextBuffer *buffer);
+static void on_textview_clicked_cb(ErrandsTask *self);
 static void on_title_edit_cb(GtkEditableLabel *label, GParamSpec *pspec, gpointer user_data);
-static void on_sub_task_entry_activated_cb(GtkEntry *entry, ErrandsTask *self);
 static void on_drop_motion_ctrl_enter_cb(ErrandsTask *self);
 static void on_progressbar_fraction_changed_cb(ErrandsTask *self);
 static void on_click_released_cb(ErrandsTask *self, gint n_press);
@@ -232,7 +234,9 @@ static void errands_task_class_init(ErrandsTaskClass *klass) {
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, notes_btn);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, attachments_btn);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, attachments_btn_content);
-  gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, sub_entry);
+  gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, text_view);
+  gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, buffer);
+  gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, entry_apply_btn);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, drop_motion_ctrl);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, progress_bar);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, counter);
@@ -240,8 +244,9 @@ static void errands_task_class_init(ErrandsTaskClass *klass) {
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, sub_toggle_btn);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), ErrandsTask, menu_btn);
 
+  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_buffer_changed_cb);
+  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_textview_clicked_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_title_edit_cb);
-  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_sub_task_entry_activated_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_progressbar_fraction_changed_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_click_released_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_drop_motion_ctrl_enter_cb);
@@ -262,6 +267,8 @@ static void errands_task_init(ErrandsTask *self) {
   errands_add_action(self->ag, "cancel", on_cancel_action_cb, self, NULL);
   errands_add_action(self->ag, "delete", on_delete_action_cb, self, NULL);
   errands_add_action(self->ag, "export", on_export_action_cb, self, NULL);
+  GSimpleAction *add_task_action = errands_add_action(self->ag, "add-task", on_add_task_action_cb, self, NULL);
+  g_simple_action_set_enabled(add_task_action, FALSE);
 }
 
 ErrandsTask *errands_task_new() { return g_object_new(ERRANDS_TYPE_TASK, NULL); }
@@ -405,7 +412,37 @@ static void on_export_action_cb(GSimpleAction *action, GVariant *param, ErrandsT
   gtk_file_dialog_save(dialog, GTK_WINDOW(state.main_window), NULL, (GAsyncReadyCallback)on_export_finish_cb, self->item);
 }
 
+static void on_add_task_action_cb(GSimpleAction *action, GVariant *param, ErrandsTask *self) {
+  const char *text = NULL;
+  g_object_get(self->buffer, "text", &text, NULL);
+  g_autofree gchar *dup = g_strdup(text);
+  const char *stripped = g_strstrip(dup);
+  if (g_str_equal(stripped, "")) return;
+
+  g_autoptr(ErrandsTaskParser) p = errands_task_parser_parse(stripped);
+  g_autoptr(ErrandsTaskItem) task = errands_task_item_create_task(self->item, p->text);
+  if (p->priority > 0) errands_task_item_set_priority(task, p->priority);
+  for_range(i, 0, p->tags->len) {
+    gchar *tag = g_ptr_array_index(p->tags, i);
+    errands_task_item_add_tag(task, tag);
+  }
+
+  gtk_tree_list_row_set_expanded(gtk_tree_expander_get_list_row(GTK_TREE_EXPANDER(self->expander)), true);
+  g_object_set(self->buffer, "text", "", NULL);
+  errands_sidebar_update_filter_rows();
+  errands_sidebar_task_list_update_counter(errands_task_item_get_list(self->item)->uid);
+}
+
 // ---------- CALLBACKS ---------- //
+
+static void on_buffer_changed_cb(ErrandsTask *self, GtkTextBuffer *buffer) {
+  const char *text = NULL;
+  g_object_get(buffer, "text", &text, NULL);
+  GAction *action = g_action_map_lookup_action(G_ACTION_MAP(self->ag), "add-task");
+  if (action) g_simple_action_set_enabled(G_SIMPLE_ACTION(action), text && !g_str_equal(text, ""));
+}
+
+static void on_textview_clicked_cb(ErrandsTask *self) { gtk_widget_grab_focus(GTK_WIDGET(self->text_view)); }
 
 static void on_title_edit_cb(GtkEditableLabel *label, GParamSpec *pspec, gpointer user_data) {
   bool editing = gtk_editable_label_get_editing(label);
@@ -436,26 +473,6 @@ static void on_title_edit_cb(GtkEditableLabel *label, GParamSpec *pspec, gpointe
     }
     g_object_set(self->item, "title", p->text, NULL);
   }
-}
-
-static void on_sub_task_entry_activated_cb(GtkEntry *entry, ErrandsTask *self) {
-  const char *text = gtk_editable_get_text(GTK_EDITABLE(entry));
-  g_autofree gchar *dup = g_strdup(text);
-  const char *stripped = g_strstrip(dup);
-  if (g_str_equal(stripped, "")) return;
-
-  g_autoptr(ErrandsTaskParser) p = errands_task_parser_parse(stripped);
-  g_autoptr(ErrandsTaskItem) task = errands_task_item_create_task(self->item, p->text);
-  if (p->priority > 0) errands_task_item_set_priority(task, p->priority);
-  for_range(i, 0, p->tags->len) {
-    gchar *tag = g_ptr_array_index(p->tags, i);
-    errands_task_item_add_tag(task, tag);
-  }
-
-  gtk_tree_list_row_set_expanded(gtk_tree_expander_get_list_row(GTK_TREE_EXPANDER(self->expander)), true);
-  gtk_editable_set_text(GTK_EDITABLE(entry), "");
-  errands_sidebar_update_filter_rows();
-  errands_sidebar_task_list_update_counter(errands_task_item_get_list(self->item)->uid);
 }
 
 static void on_progressbar_fraction_changed_cb(ErrandsTask *self) {

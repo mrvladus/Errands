@@ -39,7 +39,9 @@ struct _ErrandsTask {
   GtkWidget *notes_btn;
   GtkWidget *attachments_btn;
   GtkWidget *attachments_btn_content;
-  GtkWidget *sub_entry;
+  GtkTextView *text_view;
+  GtkTextBuffer *buffer;
+  GtkWidget *entry_apply_btn;
   GtkWidget *progress_bar;
   GtkWidget *counter;
   GtkWidget *cancel_btn;
