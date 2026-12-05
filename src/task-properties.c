@@ -426,7 +426,7 @@ static void on_tag_entry_activated_cb(ErrandsTaskProperties *self, AdwEntryRow *
   for (size_t i = 0; i < g_strv_length(tags); i++)
     if (g_str_equal(tag, tags[i])) return;
   errands_settings_add_tag(state.settings, tag);
-  add_tag(self, tag);
+  reload_tags(self);
   gtk_editable_set_text(GTK_EDITABLE(entry), "");
   gtk_widget_set_visible(GTK_WIDGET(self->tags), true);
 }

@@ -242,6 +242,15 @@ static inline void g_strv_print(GStrv s) {
   g_print("\n");
 }
 
+static inline gint g_strv_sort_func(gconstpointer a, gconstpointer b, gpointer data) {
+  return g_utf8_collate(*(const gchar **)a, *(const gchar **)b);
+}
+
+static inline void g_strv_sort(GStrv strv) {
+  if (!strv || !*strv) return;
+  g_sort_array(strv, g_strv_length(strv), sizeof(const gchar *), g_strv_sort_func, NULL);
+}
+
 static inline GSimpleActionGroup *errands_add_action_group(void *widget, const char *group_name) {
   g_autoptr(GSimpleActionGroup) ag = g_simple_action_group_new();
   gtk_widget_insert_action_group(GTK_WIDGET(widget), group_name, G_ACTION_GROUP(ag));

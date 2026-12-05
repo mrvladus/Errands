@@ -205,6 +205,7 @@ static void set_property(GObject *object, guint prop_id, const GValue *value, GP
   case PROP_TAGS: {
     g_clear_pointer(&self->tags, g_strfreev);
     self->tags = g_value_get_pointer(value);
+    g_strv_sort(self->tags);
     changed = TRUE;
   } break;
 
@@ -362,6 +363,7 @@ static void load_user(ErrandsSettings *self) {
   self->sync_password = secret_password_lookup_sync(&SECRET_SCHEMA, NULL, NULL, "account", "CalDAV", NULL);
 
   self->tags = g_key_file_get_string_list(file, "task_list", "tags", NULL, NULL);
+  g_strv_sort(self->tags);
 }
 
 static void migrate_from_46(ErrandsSettings *self) {

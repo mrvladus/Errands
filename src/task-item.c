@@ -265,6 +265,7 @@ static void set_property(GObject *object, guint prop_id, const GValue *value, GP
     if (new_tags && self->tags && g_strv_equal((const gchar *const *)self->tags, (const gchar *const *)new_tags)) break;
     g_clear_pointer(&self->tags, g_strfreev);
     self->tags = g_strdupv(new_tags);
+    g_strv_sort(self->tags);
     errands_data_set_tags(self->ical, new_tags);
     update_search_blob(self);
     save_and_push(self);
@@ -620,6 +621,7 @@ ErrandsTaskItem *errands_task_item_new(icalcomponent *ical, ErrandsTaskListItem 
   self->dtstart = errands_data_get_start(ical);
   self->dtend = errands_data_get_due(ical);
   self->tags = errands_data_get_tags(ical);
+  g_strv_sort(self->tags);
   self->attachments = errands_data_get_attachments(ical);
   // Read the rule directly: the "rrule" setter writes it back to the ical, which marks every task
   // unsynced with LAST-MODIFIED = now on each launch and re-uploads it over the server's version.
