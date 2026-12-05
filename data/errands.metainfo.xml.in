@@ -60,6 +60,23 @@
     <display_length compare="ge">360</display_length>
   </requires>
   <releases>
+    <release version="51.3" date="2026-12-05">
+        <description translate="no">
+            <ul>
+                <li
+                    >Multiline task text input. Use Ctrl+Enter to add new lines.</li>
+                <li>Sync, caldav and timezone bugs fixed by @amadeusp</li>
+            </ul>
+            <p>Added / Updated translations:</p>
+            <ul>
+                <li>Ukrainian</li>
+                <li>Slovenian</li>
+                <li>Georgian</li>
+                <li>Brazilian Portuguese</li>
+            </ul>
+            <p>Thanks to everyone on Damned Lies!</p>
+        </description>
+    </release>
     <release version="51.2.8" date="2026-11-30">
         <description translate="no">
             <ul>
