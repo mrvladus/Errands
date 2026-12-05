@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: errands\n"
 "Report-Msgid-Bugs-To: https://github.com/mrvladus/Errands/issues\n"
-"POT-Creation-Date: 2026-11-25 10:24+0000\n"
-"PO-Revision-Date: 2026-11-26 08:03+0100\n"
+"POT-Creation-Date: 2026-12-03 09:56+0000\n"
+"PO-Revision-Date: 2026-12-05 06:46+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <(nothing)>\n"
 "Language: ka\n"
@@ -88,11 +88,11 @@ msgstr "უსასრულოდ გამეორება"
 msgid "Repeat %zu times"
 msgstr "გამეორება %zu-ჯერ"
 
-#: ../src/sidebar.c:326
+#: ../src/sidebar.c:335
 msgid "Only .ics files are supported"
 msgstr "მხარდაჭერილია, მხოლოდ, .ics ფაილები"
 
-#: ../src/sidebar.c:331
+#: ../src/sidebar.c:340
 msgid "Can't load list. It's incorrect or already exists"
 msgstr "სიის ჩატვირთვა შეუძლებელია. ის არასწორია ან უკვე არსებობს"
 
@@ -123,7 +123,7 @@ msgstr "დაკოპირდა გაცვლის ბაფერში"
 msgid "Failed to Export"
 msgstr "გატანა ვერ მოხერხდა"
 
-#: ../src/task.c:398 ../src/task-list.c:319
+#: ../src/task.c:398 ../src/task-list.c:349
 msgid "Exported"
 msgstr "გატანილია"
 
@@ -163,26 +163,26 @@ msgid_plural " %d times"
 msgstr[0] " ერთხელ"
 msgstr[1] " %d-ჯერ"
 
-#: ../src/task-list.c:308 ../src/task-list.c:313
+#: ../src/task-list.c:338 ../src/task-list.c:343
 msgid "Export failed"
 msgstr "გატანის შეცდომა"
 
-#: ../src/task-list.c:339 ../src/task-list.c:351
+#: ../src/task-list.c:369 ../src/task-list.c:381
 msgid "No tasks to delete"
 msgstr "წასაშლელი ამოცანები არ არის"
 
-#: ../src/task-list.c:344 ../src/task-list.c:356
+#: ../src/task-list.c:374 ../src/task-list.c:386
 #, c-format
 msgid "Deleted %d task"
 msgid_plural "Deleted %d tasks"
 msgstr[0] "წაიშალა %d ამოცანა"
 msgstr[1] "წაიშალა %d ამოცანა"
 
-#: ../src/task-list.c:503 ../src/sidebar.blp:137
+#: ../src/task-list.c:533 ../src/sidebar.blp:137
 msgid "All Tasks"
 msgstr "ყველა ამოცანა"
 
-#: ../src/task-list.c:507 ../src/sidebar.blp:153
+#: ../src/task-list.c:537 ../src/sidebar.blp:153
 msgid "Tasks for Today"
 msgstr "დღევანდელი ამოცანები"
 
@@ -537,11 +537,11 @@ msgstr "ამოცანების სიები არ არის"
 msgid "Create new or import “.ics”"
 msgstr "ახლის შექმნა ან „.ics“-ის იმპორტი"
 
-#: ../src/task.blp:40
+#: ../src/task.blp:34
 msgid "Expand Sub-Tasks"
 msgstr "ქვეამოცანების ჩამოშლა"
 
-#: ../src/task.blp:46
+#: ../src/task.blp:40
 msgid "Open Properties"
 msgstr "თვისებების გახსნა"
 
@@ -693,16 +693,10 @@ msgstr "ძებნა (Ctrl+F)"
 msgid "No Tasks"
 msgstr "ამოცანები არ არის"
 
-#: ../src/task-list.blp:226
-msgid "Add Task"
-msgstr "ახალი ამოცანის დამატება"
-
-#: ../src/task-list.blp:227
-msgid "Add Task (Ctrl+N)"
-msgstr "ახალი ამოცანის დამატება (Ctrl+N)"
-
-#: ../src/task-list.blp:231
+#: ../src/task-list.blp:236
 msgid ""
+"<i>Ctrl+Return</i> - Insert new line\n"
+"\n"
 "<b>Inline properties syntax:</b>\n"
 "\n"
 "<b>##tag</b>  Add tag.\n"
@@ -710,14 +704,16 @@ msgid ""
 msgstr ""
 "<b>ხაზშივე თვისებების სინტაქსი:</b>\n"
 "\n"
+"<b>ხაზშივე თვისებების სინტაქსი:</b>\n"
+"\n"
 "<b>##tag</b>  ჭდის დამატება.\n"
 "<b>#pN</b>     პრიორიტეტის დაყენება. <b>N</b> რიცხვის შუალედიდან <b>0..9</b>."
 
-#: ../src/task-list.blp:249
-msgid "Add Task (Ctrl+Return)"
-msgstr "ახალი ამოცანის დამატება (Ctrl+Return)"
+#: ../src/task-list.blp:266
+msgid "Add Task"
+msgstr "ახალი ამოცანის დამატება"
 
-#: ../src/task-list.blp:277
+#: ../src/task-list.blp:284
 msgid "Loading Tasks"
 msgstr "ამოცანების ჩატვირთვა"
 
@@ -780,6 +776,12 @@ msgstr "გვერდითი ზოლი"
 #: ../src/window.blp:47
 msgid "Content"
 msgstr "შიგთავსი"
+
+#~ msgid "Add Task (Ctrl+N)"
+#~ msgstr "ახალი ამოცანის დამატება (Ctrl+N)"
+
+#~ msgid "Add Task (Ctrl+Return)"
+#~ msgstr "ახალი ამოცანის დამატება (Ctrl+Return)"
 
 #~ msgctxt "Repeat every ..."
 #~ msgid "seconds"
