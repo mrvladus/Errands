@@ -6,16 +6,16 @@
 # Leandro Cunha <leandrocunha016@gmail.com>, 2023-2024
 # Gabriel de Moura <smolblackcat@proton.me>, 2024
 # Guilherme Berbet <guilhermeberbet@icloud.com>
-# Álvaro Burns <(null)>, 2026.
 # Juliano de Souza Camargo <julianosc@pm.me>, 2026.
+# Álvaro Burns <(null)>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: errands\n"
 "Report-Msgid-Bugs-To: https://github.com/mrvladus/Errands/issues\n"
-"POT-Creation-Date: 2026-11-25 10:24+0000\n"
-"PO-Revision-Date: 2026-11-27 08:17-0300\n"
-"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
+"POT-Creation-Date: 2026-12-03 09:56+0000\n"
+"PO-Revision-Date: 2026-12-03 18:30-0300\n"
+"Last-Translator: Álvaro Burns <\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -99,11 +99,11 @@ msgstr "Repetir para sempre"
 msgid "Repeat %zu times"
 msgstr "Repetir %zu vezes"
 
-#: ../src/sidebar.c:326
+#: ../src/sidebar.c:335
 msgid "Only .ics files are supported"
 msgstr "Apenas arquivos .ics são suportados"
 
-#: ../src/sidebar.c:331
+#: ../src/sidebar.c:340
 msgid "Can't load list. It's incorrect or already exists"
 msgstr "Não pode carregar lista. Está incorreta ou já existe"
 
@@ -134,7 +134,7 @@ msgstr "Copiado para a área de transferência"
 msgid "Failed to Export"
 msgstr "Falha ao exportar"
 
-#: ../src/task.c:398 ../src/task-list.c:319
+#: ../src/task.c:398 ../src/task-list.c:349
 msgid "Exported"
 msgstr "Exportado"
 
@@ -174,26 +174,26 @@ msgid_plural " %d times"
 msgstr[0] "uma vez"
 msgstr[1] "%d vezes"
 
-#: ../src/task-list.c:308 ../src/task-list.c:313
+#: ../src/task-list.c:338 ../src/task-list.c:343
 msgid "Export failed"
 msgstr "Falha na exportação"
 
-#: ../src/task-list.c:339 ../src/task-list.c:351
+#: ../src/task-list.c:369 ../src/task-list.c:381
 msgid "No tasks to delete"
 msgstr "Não há tarefas para excluir"
 
-#: ../src/task-list.c:344 ../src/task-list.c:356
+#: ../src/task-list.c:374 ../src/task-list.c:386
 #, c-format
 msgid "Deleted %d task"
 msgid_plural "Deleted %d tasks"
 msgstr[0] "%d tarefa excluída"
 msgstr[1] "%d tarefas excluídas"
 
-#: ../src/task-list.c:503 ../src/sidebar.blp:137
+#: ../src/task-list.c:533 ../src/sidebar.blp:137
 msgid "All Tasks"
 msgstr "Todas as tarefas"
 
-#: ../src/task-list.c:507 ../src/sidebar.blp:153
+#: ../src/task-list.c:537 ../src/sidebar.blp:153
 msgid "Tasks for Today"
 msgstr "Tarefas de hoje"
 
@@ -548,11 +548,11 @@ msgstr "Nenhuma lista de tarefas"
 msgid "Create new or import “.ics”"
 msgstr "Criar nova ou importar “.ics”"
 
-#: ../src/task.blp:40
+#: ../src/task.blp:34
 msgid "Expand Sub-Tasks"
 msgstr "Expandir sub-tarefa"
 
-#: ../src/task.blp:46
+#: ../src/task.blp:40
 msgid "Open Properties"
 msgstr "Abrir propriedades"
 
@@ -704,32 +704,28 @@ msgstr "Pesquisar (Ctrl+F)"
 msgid "No Tasks"
 msgstr "Nenhuma tarefa"
 
-#: ../src/task-list.blp:226
-msgid "Add Task"
-msgstr "Adicionar nova tarefa"
-
-#: ../src/task-list.blp:227
-msgid "Add Task (Ctrl+N)"
-msgstr "Adicionar nova tarefa (Ctrl+N)"
-
-#: ../src/task-list.blp:231
+#: ../src/task-list.blp:236
 msgid ""
+"<i>Ctrl+Return</i> - Insert new line\n"
+"\n"
 "<b>Inline properties syntax:</b>\n"
 "\n"
 "<b>##tag</b>  Add tag.\n"
 "<b>#pN</b>     Set priority. <b>N</b> is number in range <b>0..9</b>."
 msgstr ""
-"<b>Sintaxe das propriedades em linha:</b>\n"
+"<i>Ctrl+Return</i> - Inserir nova linha\n"
 "\n"
-"<b>##tag</b>  Adiciona etiqueta.\n"
-"<b>#pN</b>     Define propriedade. <b>N</b> é um número no raio entre "
-"<b>0..9</b>."
+"<b>Sintaxe de propriedades inline:</b>\n"
+"\n"
+"<b>##tag</b>  Adicionar etiqueta.\n"
+"<b>#pN</b>     Definir prioridade. <b>N</b> é o número no intervalo <b>0..9</"
+"b>."
 
-#: ../src/task-list.blp:249
-msgid "Add Task (Ctrl+Return)"
-msgstr "Adicionar nova tarefa (Ctrl+Return)"
+#: ../src/task-list.blp:266
+msgid "Add Task"
+msgstr "Adicionar nova tarefa"
 
-#: ../src/task-list.blp:277
+#: ../src/task-list.blp:284
 msgid "Loading Tasks"
 msgstr "Carregando tarefas"
 
@@ -792,6 +788,12 @@ msgstr "Barra lateral"
 #: ../src/window.blp:47
 msgid "Content"
 msgstr "Conteúdo"
+
+#~ msgid "Add Task (Ctrl+N)"
+#~ msgstr "Adicionar nova tarefa (Ctrl+N)"
+
+#~ msgid "Add Task (Ctrl+Return)"
+#~ msgstr "Adicionar nova tarefa (Ctrl+Return)"
 
 #~ msgctxt "Repeat every ..."
 #~ msgid "seconds"
