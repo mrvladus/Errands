@@ -6,16 +6,16 @@
 # Leandro Cunha <leandrocunha016@gmail.com>, 2023-2024
 # Gabriel de Moura <smolblackcat@proton.me>, 2024
 # Guilherme Berbet <guilhermeberbet@icloud.com>
-# Juliano de Souza Camargo <julianosc@pm.me>, 2026.
 # Álvaro Burns <(null)>, 2026.
+# Juliano de Souza Camargo <julianosc@pm.me>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: errands\n"
 "Report-Msgid-Bugs-To: https://github.com/mrvladus/Errands/issues\n"
-"POT-Creation-Date: 2026-12-03 09:56+0000\n"
-"PO-Revision-Date: 2026-12-03 18:30-0300\n"
-"Last-Translator: Álvaro Burns <\n"
+"POT-Creation-Date: 2026-12-05 13:53+0000\n"
+"PO-Revision-Date: 2026-12-06 07:18-0300\n"
+"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -41,49 +41,49 @@ msgstr ""
 msgid "Select Color"
 msgstr "Selecionar cor"
 
-#: ../src/rrule-row.c:178 ../src/task-item.c:912
+#: ../src/rrule-row.c:178 ../src/task-item.c:976
 #, c-format
 msgid "Every second"
 msgid_plural "Every %d seconds"
 msgstr[0] "A cada segundo"
 msgstr[1] "A cada %d segundos"
 
-#: ../src/rrule-row.c:178 ../src/task-item.c:913
+#: ../src/rrule-row.c:178 ../src/task-item.c:977
 #, c-format
 msgid "Every minute"
 msgid_plural "Every %d minutes"
 msgstr[0] "A cada minuto"
 msgstr[1] "A cada %d minutos"
 
-#: ../src/rrule-row.c:179 ../src/task-item.c:914
+#: ../src/rrule-row.c:179 ../src/task-item.c:978
 #, c-format
 msgid "Every hour"
 msgid_plural "Every %d hours"
 msgstr[0] "A cada hora"
 msgstr[1] "A cada %d horas"
 
-#: ../src/rrule-row.c:179 ../src/task-item.c:915
+#: ../src/rrule-row.c:179 ../src/task-item.c:979
 #, c-format
 msgid "Every day"
 msgid_plural "Every %d days"
 msgstr[0] "A cada dia"
 msgstr[1] "A cada %d dias"
 
-#: ../src/rrule-row.c:180 ../src/task-item.c:916
+#: ../src/rrule-row.c:180 ../src/task-item.c:980
 #, c-format
 msgid "Every week"
 msgid_plural "Every %d weeks"
 msgstr[0] "A cada semana"
 msgstr[1] "A cada %d semanas"
 
-#: ../src/rrule-row.c:180 ../src/task-item.c:917
+#: ../src/rrule-row.c:180 ../src/task-item.c:981
 #, c-format
 msgid "Every month"
 msgid_plural "Every %d months"
 msgstr[0] "A cada mês"
 msgstr[1] "A cada %d meses"
 
-#: ../src/rrule-row.c:181 ../src/task-item.c:918
+#: ../src/rrule-row.c:181 ../src/task-item.c:982
 #, c-format
 msgid "Every year"
 msgid_plural "Every %d years"
@@ -107,67 +107,67 @@ msgstr "Apenas arquivos .ics são suportados"
 msgid "Can't load list. It's incorrect or already exists"
 msgstr "Não pode carregar lista. Está incorreta ou já existe"
 
-#: ../src/sync.c:305
+#: ../src/sync.c:331
 #, c-format
 msgid "Added remote task list: %s"
 msgstr "Lista de tarefas remota adicionada: %s"
 
-#: ../src/sync.c:553
+#: ../src/sync.c:633
 msgid "Sync Failed"
 msgstr "Falha ao sincronizar"
 
-#: ../src/task.c:118
+#: ../src/task.c:120
 msgctxt "Start date"
 msgid "Start"
 msgstr "Início"
 
-#: ../src/task.c:136
+#: ../src/task.c:138
 msgctxt "Due date"
 msgid "Due"
 msgstr "Vencimento"
 
-#: ../src/task.c:363
+#: ../src/task.c:370
 msgid "Copied to Clipboard"
 msgstr "Copiado para a área de transferência"
 
-#: ../src/task.c:395
+#: ../src/task.c:402
 msgid "Failed to Export"
 msgstr "Falha ao exportar"
 
-#: ../src/task.c:398 ../src/task-list.c:349
+#: ../src/task.c:405 ../src/task-list.c:349
 msgid "Exported"
 msgstr "Exportado"
 
-#: ../src/task-item.c:756
+#: ../src/task-item.c:820
 msgid "Can't make task a sub-task of itself."
 msgstr "Não pode fazer da tarefa uma subtarefa de si mesma."
 
-#: ../src/task-item.c:877
+#: ../src/task-item.c:941
 msgctxt "Priority"
 msgid "Low"
 msgstr "Baixa"
 
-#: ../src/task-item.c:878
+#: ../src/task-item.c:942
 msgctxt "Priority"
 msgid "Medium"
 msgstr "Média"
 
-#: ../src/task-item.c:879
+#: ../src/task-item.c:943
 msgctxt "Priority"
 msgid "High"
 msgstr "Alta"
 
-#: ../src/task-item.c:880
+#: ../src/task-item.c:944
 msgctxt "Priority"
 msgid "None"
 msgstr "Nenhum"
 
-#: ../src/task-item.c:929
+#: ../src/task-item.c:993
 #, c-format
 msgid " until %s"
 msgstr "até %s"
 
-#: ../src/task-item.c:930
+#: ../src/task-item.c:994
 #, c-format
 msgid " once"
 msgid_plural " %d times"
@@ -197,7 +197,7 @@ msgstr "Todas as tarefas"
 msgid "Tasks for Today"
 msgstr "Tarefas de hoje"
 
-#: ../src/task-list-item.c:151
+#: ../src/task-list-item.c:165
 msgid "Untitled"
 msgstr "Sem título"
 
@@ -245,7 +245,7 @@ msgstr "Tem certeza?"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: ../src/delete-list-dialog.blp:13 ../src/task.blp:169
+#: ../src/delete-list-dialog.blp:13 ../src/task.blp:174
 msgid "Delete"
 msgstr "Deletar"
 
@@ -257,7 +257,7 @@ msgstr "Renomear"
 msgid "New List Name"
 msgstr "Nome da nova lista"
 
-#: ../src/rrule-row.blp:7 ../src/task.blp:250
+#: ../src/rrule-row.blp:7 ../src/task.blp:255
 msgid "Repeat"
 msgstr "Repetir"
 
@@ -548,89 +548,110 @@ msgstr "Nenhuma lista de tarefas"
 msgid "Create new or import “.ics”"
 msgstr "Criar nova ou importar “.ics”"
 
-#: ../src/task.blp:34
+#: ../src/task.blp:30
 msgid "Expand Sub-Tasks"
 msgstr "Expandir sub-tarefa"
 
-#: ../src/task.blp:40
-msgid "Open Properties"
-msgstr "Abrir propriedades"
-
-#: ../src/task.blp:66
+#: ../src/task.blp:61
 msgid "Toggle Completion"
 msgstr "Alternar conclusão"
 
-#: ../src/task.blp:77
+#: ../src/task.blp:72
 msgid "Restore"
 msgstr "Restaurar"
 
-#: ../src/task.blp:119
+#: ../src/task.blp:88
+msgid "Open Properties"
+msgstr "Abrir propriedades"
+
+#: ../src/task.blp:124
 msgid "Uncompleted Sub-Tasks"
 msgstr "Sub-tarefa incompletas"
 
-#: ../src/task.blp:129
+#: ../src/task.blp:134
 msgid "Toggle Sub-Tasks Entry"
 msgstr "Alternar entrada de subtarefas"
 
-#: ../src/task.blp:144
+#: ../src/task.blp:149
 msgid "Task Menu"
 msgstr "Lista de tarefa"
 
-#: ../src/task.blp:153 ../src/task-properties.blp:21
+#: ../src/task.blp:158 ../src/task-properties.blp:21
 msgid "Properties"
 msgstr "Propriedades"
 
-#: ../src/task.blp:154 ../src/task.blp:256 ../src/task-properties.blp:131
+#: ../src/task.blp:159 ../src/task.blp:261 ../src/task-properties.blp:131
 msgid "Notes"
 msgstr "Notas"
 
-#: ../src/task.blp:155 ../src/task-properties.blp:158
+#: ../src/task.blp:160 ../src/task-properties.blp:158
 msgid "Tags"
 msgstr "Etiquetas"
 
-#: ../src/task.blp:159
+#: ../src/task.blp:164
 msgid "Edit Text"
 msgstr "Editar texto"
 
-#: ../src/task.blp:160
+#: ../src/task.blp:165
 msgid "Copy Text"
 msgstr "Copiar texto"
 
-#: ../src/task.blp:164 ../src/task-list.blp:129
+#: ../src/task.blp:169 ../src/task-list.blp:129
 msgid "Export as \".ics\""
 msgstr "Exportar como \".ics\""
 
-#: ../src/task.blp:168
+#: ../src/task.blp:173
 msgid "Cancel / Restore"
 msgstr "Cancelar / restaurar"
 
-#: ../src/task.blp:203 ../src/task-list.blp:100 ../src/task-properties.blp:71
+#: ../src/task.blp:208 ../src/task-list.blp:100 ../src/task-properties.blp:71
 msgid "Priority"
 msgstr "Prioridade"
 
-#: ../src/task.blp:218
+#: ../src/task.blp:223
 msgid "Start"
 msgstr "Início"
 
-#: ../src/task.blp:219 ../src/task-list.blp:88 ../src/task-properties.blp:59
+#: ../src/task.blp:224 ../src/task-list.blp:88 ../src/task-properties.blp:59
 msgid "Start Date"
 msgstr "Data de início"
 
-#: ../src/task.blp:234
+#: ../src/task.blp:239
 msgid "Due"
 msgstr "Vencimento"
 
-#: ../src/task.blp:235 ../src/task-list.blp:94 ../src/task-properties.blp:63
+#: ../src/task.blp:240 ../src/task-list.blp:94 ../src/task-properties.blp:63
 msgid "Due Date"
 msgstr "Data de vencimento"
 
-#: ../src/task.blp:266 ../src/task.blp:272 ../src/task-properties.blp:116
+#: ../src/task.blp:271 ../src/task.blp:277 ../src/task-properties.blp:116
 msgid "Attachments"
 msgstr "Anexos"
 
-#: ../src/task.blp:312
-msgid "Add Sub-Task"
-msgstr "Adicionar nova sub-tarefa"
+#: ../src/task.blp:323
+msgid ""
+"Add new Sub-Task.\n"
+"\n"
+"<i>Ctrl+Return</i> - Insert new line.\n"
+"\n"
+"<b>Inline properties syntax:</b>\n"
+"\n"
+"<b>##tag</b>  Add tag.\n"
+"<b>#pN</b>     Set priority. <b>N</b> is number in range <b>0..9</b>."
+msgstr ""
+"Adicionar nova sub-tarefa.\n"
+"\n"
+"<i>Ctrl+Return</i> - Inserir nova linha\n"
+"\n"
+"<b>Sintaxe de propriedades inline:</b>\n"
+"\n"
+"<b>##tag</b>  Adicionar etiqueta.\n"
+"<b>#pN</b>     Definir prioridade. <b>N</b> é um número no intervalo "
+"<b>0..9</b>."
+
+#: ../src/task.blp:356 ../src/task-list.blp:265
+msgid "Add Task"
+msgstr "Adicionar nova tarefa"
 
 #: ../src/task-list.blp:30
 msgid "Toggle Sidebar (Ctrl+B)"
@@ -704,7 +725,7 @@ msgstr "Pesquisar (Ctrl+F)"
 msgid "No Tasks"
 msgstr "Nenhuma tarefa"
 
-#: ../src/task-list.blp:236
+#: ../src/task-list.blp:235
 msgid ""
 "<i>Ctrl+Return</i> - Insert new line\n"
 "\n"
@@ -721,11 +742,7 @@ msgstr ""
 "<b>#pN</b>     Definir prioridade. <b>N</b> é o número no intervalo <b>0..9</"
 "b>."
 
-#: ../src/task-list.blp:266
-msgid "Add Task"
-msgstr "Adicionar nova tarefa"
-
-#: ../src/task-list.blp:284
+#: ../src/task-list.blp:283
 msgid "Loading Tasks"
 msgstr "Carregando tarefas"
 
@@ -788,6 +805,9 @@ msgstr "Barra lateral"
 #: ../src/window.blp:47
 msgid "Content"
 msgstr "Conteúdo"
+
+#~ msgid "Add Sub-Task"
+#~ msgstr "Adicionar nova sub-tarefa"
 
 #~ msgid "Add Task (Ctrl+N)"
 #~ msgstr "Adicionar nova tarefa (Ctrl+N)"
