@@ -1,0 +1,782 @@
+# Catalan (Valencian) translation for Errands.
+# Copyright (C) 2026 Errands's COPYRIGHT HOLDER
+# This file is distributed under the same license as the Errands package.
+# Xavi Ivars <xavi.ivars@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: Errands main\n"
+"Report-Msgid-Bugs-To: https://github.com/mrvladus/Errands/issues\n"
+"POT-Creation-Date: 2026-12-05 13:53+0000\n"
+"PO-Revision-Date: 2026-12-07 10:53+0000\n"
+"Last-Translator: Xavi Ivars <xavi.ivars@gmail.com>\n"
+"Language-Team: Catalan (Valencian) <Catalan>\n"
+"Language: ca@valencia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Minairó 1.18.0\n"
+
+#: ../src/about-dialog.h:15 ../src/sidebar.blp:27 ../src/window.blp:7
+msgid "Errands"
+msgstr "Tasques"
+
+#: ../src/about-dialog.h:18
+msgid "translator-credits"
+msgstr ""
+"cubells <vicent@vcubells.net>\n"
+"arnau ferreres <arnauarquer@gmail.com>\n"
+"Xavi Ivars <xavi.ivars@gmail.com>"
+
+#: ../src/color-button.c:70
+msgid "Select Color"
+msgstr ""
+
+#: ../src/rrule-row.c:178 ../src/task-item.c:976
+#, c-format
+msgid "Every second"
+msgid_plural "Every %d seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../src/rrule-row.c:178 ../src/task-item.c:977
+#, c-format
+msgid "Every minute"
+msgid_plural "Every %d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../src/rrule-row.c:179 ../src/task-item.c:978
+#, c-format
+msgid "Every hour"
+msgid_plural "Every %d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../src/rrule-row.c:179 ../src/task-item.c:979
+#, c-format
+msgid "Every day"
+msgid_plural "Every %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../src/rrule-row.c:180 ../src/task-item.c:980
+#, c-format
+msgid "Every week"
+msgid_plural "Every %d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../src/rrule-row.c:180 ../src/task-item.c:981
+#, c-format
+msgid "Every month"
+msgid_plural "Every %d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../src/rrule-row.c:181 ../src/task-item.c:982
+#, c-format
+msgid "Every year"
+msgid_plural "Every %d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../src/rrule-row.c:189
+msgid "Repeat forever"
+msgstr "Repeteix indefinidament"
+
+#: ../src/rrule-row.c:189
+#, c-format
+msgid "Repeat %zu times"
+msgstr "Repeteix %zu vegades"
+
+#: ../src/sidebar.c:335
+msgid "Only .ics files are supported"
+msgstr ""
+
+#: ../src/sidebar.c:340
+msgid "Can't load list. It's incorrect or already exists"
+msgstr ""
+
+#: ../src/sync.c:331
+#, c-format
+msgid "Added remote task list: %s"
+msgstr "S’ha afegit la llista de tasques remota: %s"
+
+#: ../src/sync.c:633
+msgid "Sync Failed"
+msgstr ""
+
+#: ../src/task.c:120
+msgctxt "Start date"
+msgid "Start"
+msgstr "Inici"
+
+#: ../src/task.c:138
+msgctxt "Due date"
+msgid "Due"
+msgstr "Venciment"
+
+#: ../src/task.c:370
+msgid "Copied to Clipboard"
+msgstr "Copiat al portaretalls"
+
+#: ../src/task.c:402
+msgid "Failed to Export"
+msgstr "No s’ha pogut exportar"
+
+#: ../src/task.c:405 ../src/task-list.c:349
+msgid "Exported"
+msgstr "Tasques exportades"
+
+#: ../src/task-item.c:820
+msgid "Can't make task a sub-task of itself."
+msgstr ""
+
+#: ../src/task-item.c:941
+msgctxt "Priority"
+msgid "Low"
+msgstr ""
+
+#: ../src/task-item.c:942
+msgctxt "Priority"
+msgid "Medium"
+msgstr ""
+
+#: ../src/task-item.c:943
+msgctxt "Priority"
+msgid "High"
+msgstr ""
+
+#: ../src/task-item.c:944
+msgctxt "Priority"
+msgid "None"
+msgstr ""
+
+#: ../src/task-item.c:993
+#, c-format
+msgid " until %s"
+msgstr ""
+
+#: ../src/task-item.c:994
+#, c-format
+msgid " once"
+msgid_plural " %d times"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../src/task-list.c:338 ../src/task-list.c:343
+msgid "Export failed"
+msgstr "L’exportació ha fallat"
+
+#: ../src/task-list.c:369 ../src/task-list.c:381
+msgid "No tasks to delete"
+msgstr "No hi ha tasques per suprimir"
+
+#: ../src/task-list.c:374 ../src/task-list.c:386
+#, c-format
+msgid "Deleted %d task"
+msgid_plural "Deleted %d tasks"
+msgstr[0] "S’ha suprimit %d tasca"
+msgstr[1] "S’han suprimit %d tasques"
+
+#: ../src/task-list.c:533 ../src/sidebar.blp:137
+msgid "All Tasks"
+msgstr "Totes les tasques"
+
+#: ../src/task-list.c:537 ../src/sidebar.blp:153
+msgid "Tasks for Today"
+msgstr "Tasques per hui"
+
+#: ../src/task-list-item.c:165
+msgid "Untitled"
+msgstr "Sense títol"
+
+#: ../src/date-chooser.blp:11
+msgid "Reset"
+msgstr "Restableix"
+
+#: ../src/date-chooser.blp:25 ../src/rrule-row.blp:50
+msgid "Date"
+msgstr "Data"
+
+#: ../src/date-chooser.blp:34
+msgid "Today"
+msgstr "Hui"
+
+#: ../src/date-chooser.blp:48
+msgid "Tomorrow"
+msgstr "Demà"
+
+#: ../src/date-chooser.blp:83
+msgid "Time"
+msgstr "Hora"
+
+#: ../src/date-chooser.blp:147
+msgid "9:00"
+msgstr "9:00"
+
+#: ../src/date-chooser.blp:162
+msgid "12:00"
+msgstr "12:00"
+
+#: ../src/date-chooser.blp:177
+msgid "17:00"
+msgstr "17:00"
+
+#: ../src/date-chooser.blp:192
+msgid "20:00"
+msgstr "20:00"
+
+#: ../src/delete-list-dialog.blp:8
+msgid "Are you sure?"
+msgstr "N'estàs segur?"
+
+#: ../src/delete-list-dialog.blp:12 ../src/rename-list-dialog.blp:11
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#: ../src/delete-list-dialog.blp:13 ../src/task.blp:174
+msgid "Delete"
+msgstr "Suprimeix"
+
+#: ../src/rename-list-dialog.blp:12
+msgid "Rename"
+msgstr "Reanomena"
+
+#: ../src/rename-list-dialog.blp:21
+msgid "New List Name"
+msgstr "Nom de la llista nova"
+
+#: ../src/rrule-row.blp:7 ../src/task.blp:255
+msgid "Repeat"
+msgstr "Repeteix"
+
+#: ../src/rrule-row.blp:12
+msgid "Frequency"
+msgstr "Freqüència"
+
+#: ../src/rrule-row.blp:13
+msgid "How often task will repeat"
+msgstr "Amb quina freqüència es repetirà la tasca"
+
+#: ../src/rrule-row.blp:17
+msgid "Secondly"
+msgstr "Cada segon"
+
+#: ../src/rrule-row.blp:18
+msgid "Minutely"
+msgstr "Cada minut"
+
+#: ../src/rrule-row.blp:19
+msgid "Hourly"
+msgstr "Cada hora"
+
+#: ../src/rrule-row.blp:20
+msgid "Daily"
+msgstr "Cada dia"
+
+#: ../src/rrule-row.blp:21
+msgid "Weekly"
+msgstr "Cada setmana"
+
+#: ../src/rrule-row.blp:22
+msgid "Monthly"
+msgstr "Cada mes"
+
+#: ../src/rrule-row.blp:23
+msgid "Yearly"
+msgstr "Cada any"
+
+#: ../src/rrule-row.blp:31
+msgid "Interval"
+msgstr "Interval"
+
+#: ../src/rrule-row.blp:45
+msgid "Repeat Until"
+msgstr "Repeteix fins"
+
+#: ../src/rrule-row.blp:49
+msgid "Indefinitely"
+msgstr "Indefinidament"
+
+#: ../src/rrule-row.blp:51
+msgid "Count"
+msgstr "Recompte"
+
+#: ../src/rrule-row.blp:59
+msgid "Repeat Until Date"
+msgstr "Data final de repetició"
+
+#: ../src/rrule-row.blp:63
+msgid "Repeat Count"
+msgstr "Recompte de repeticions"
+
+#: ../src/rrule-row.blp:86
+msgid "Week Days"
+msgstr "Dies de la setmana"
+
+#: ../src/rrule-row.blp:95
+msgid "Mo"
+msgstr "Dl"
+
+#: ../src/rrule-row.blp:96
+msgid "Monday"
+msgstr "Dilluns"
+
+#: ../src/rrule-row.blp:105
+msgid "Tu"
+msgstr "Dt"
+
+#: ../src/rrule-row.blp:106
+msgid "Tuesday"
+msgstr "Dimarts"
+
+#: ../src/rrule-row.blp:115
+msgid "We"
+msgstr "Dc"
+
+#: ../src/rrule-row.blp:116
+msgid "Wednesday"
+msgstr "Dimecres"
+
+#: ../src/rrule-row.blp:125
+msgid "Th"
+msgstr "Dj"
+
+#: ../src/rrule-row.blp:126
+msgid "Thursday"
+msgstr "Dijous"
+
+#: ../src/rrule-row.blp:135
+msgid "Fr"
+msgstr "Dv"
+
+#: ../src/rrule-row.blp:136
+msgid "Friday"
+msgstr "Divendres"
+
+#: ../src/rrule-row.blp:145
+msgid "Sa"
+msgstr "Ds"
+
+#: ../src/rrule-row.blp:146
+msgid "Saturday"
+msgstr "Dissabte"
+
+#: ../src/rrule-row.blp:155
+msgid "Su"
+msgstr "Dg"
+
+#: ../src/rrule-row.blp:156
+msgid "Sunday"
+msgstr "Diumenge"
+
+#: ../src/settings-dialog.blp:11
+msgid "Appearance"
+msgstr "Aparença"
+
+#: ../src/settings-dialog.blp:14
+msgid "Theme"
+msgstr "Tema"
+
+#: ../src/settings-dialog.blp:21
+msgid "System"
+msgstr "Sistema"
+
+#: ../src/settings-dialog.blp:26
+msgid "Light"
+msgstr "Clar"
+
+#: ../src/settings-dialog.blp:31
+msgid "Dark"
+msgstr "Fosc"
+
+#: ../src/settings-dialog.blp:43
+msgid "Miscellaneous"
+msgstr "Miscel·lània"
+
+#: ../src/settings-dialog.blp:48
+msgid "Run in the Background"
+msgstr ""
+
+#: ../src/settings-dialog.blp:58 ../src/shortcuts-dialog.blp:79
+#: ../src/sidebar.blp:87 ../src/sidebar.blp:122
+msgid "Sync"
+msgstr "Sincronització"
+
+#: ../src/settings-dialog.blp:61
+msgid "Enabled"
+msgstr "Activat"
+
+#: ../src/settings-dialog.blp:65
+msgid "Sync Interval"
+msgstr "Interval de sincronització"
+
+#: ../src/settings-dialog.blp:66
+msgid "Seconds between pulling events from the server"
+msgstr "Segons entre la consulta d’esdeveniments del servidor"
+
+#: ../src/settings-dialog.blp:78
+msgid "CalDAV Server URL"
+msgstr "URL del servidor CalDAV"
+
+#: ../src/settings-dialog.blp:84
+msgid "Username"
+msgstr "Usuari"
+
+#: ../src/settings-dialog.blp:90
+msgid "Password"
+msgstr "Contrasenya"
+
+#: ../src/shortcuts-dialog.blp:9
+msgid "General"
+msgstr "General"
+
+#: ../src/shortcuts-dialog.blp:12 ../src/sidebar.blp:91
+msgid "Preferences"
+msgstr "Preferències"
+
+#: ../src/shortcuts-dialog.blp:17
+msgid "Open Menu"
+msgstr "Obri el menú"
+
+#: ../src/shortcuts-dialog.blp:22
+msgid "Close Window"
+msgstr "Tanca la finestra"
+
+#: ../src/shortcuts-dialog.blp:27
+msgid "Quit"
+msgstr "Ix"
+
+#: ../src/shortcuts-dialog.blp:34 ../src/task-list.blp:23
+msgid "Task List"
+msgstr "Llista de tasques"
+
+#: ../src/shortcuts-dialog.blp:37
+msgid "Add Task List"
+msgstr "Afig una llista de tasques"
+
+#: ../src/shortcuts-dialog.blp:42
+msgid "Toggle Search"
+msgstr ""
+
+#: ../src/shortcuts-dialog.blp:47
+msgid "New Toplevel Task"
+msgstr ""
+
+#: ../src/shortcuts-dialog.blp:52
+msgid "Switch to the next Task List"
+msgstr ""
+
+#: ../src/shortcuts-dialog.blp:57
+msgid "Switch to the previous Task List"
+msgstr ""
+
+#: ../src/shortcuts-dialog.blp:62
+msgid "Toggle sidebar"
+msgstr ""
+
+#: ../src/shortcuts-dialog.blp:67
+msgid "Open Task List Menu"
+msgstr ""
+
+#: ../src/shortcuts-dialog.blp:72
+msgid "Open \"Sort / Filter\" Menu"
+msgstr ""
+
+#: ../src/shortcuts-dialog.blp:82
+msgid "Sync Now"
+msgstr "Sincronitza ara"
+
+#: ../src/sidebar.blp:33
+msgid "Add Task List (Ctrl+L)"
+msgstr ""
+
+#: ../src/sidebar.blp:42
+msgid "Import \".ics\" file"
+msgstr "Importa el fitxer «.ics»"
+
+#: ../src/sidebar.blp:51
+msgid "New list name"
+msgstr "Nom de la llista nova"
+
+#: ../src/sidebar.blp:57
+msgid "Create"
+msgstr "Crea"
+
+#: ../src/sidebar.blp:83
+msgid "Main Menu (F10)"
+msgstr "Menú principal (F10)"
+
+#: ../src/sidebar.blp:92
+msgid "Shortcuts"
+msgstr "Dreceres de teclat"
+
+#: ../src/sidebar.blp:93
+msgid "About Errands"
+msgstr "Quan a Errands"
+
+#: ../src/sidebar.blp:136
+msgctxt "All Tasks"
+msgid "All"
+msgstr "Tot"
+
+#: ../src/sidebar.blp:152
+msgctxt "Tasks for Today"
+msgid "Today"
+msgstr "Hui"
+
+#: ../src/sidebar.blp:169
+msgid "Task Lists"
+msgstr "Llistes de tasques"
+
+#: ../src/sidebar.blp:174
+msgid "No Task Lists"
+msgstr "No hi ha llistes de tasques"
+
+#: ../src/sidebar.blp:175
+msgid "Create new or import “.ics”"
+msgstr "Crea una llista nova o importa «.ics»"
+
+#: ../src/task.blp:30
+msgid "Expand Sub-Tasks"
+msgstr ""
+
+#: ../src/task.blp:61
+msgid "Toggle Completion"
+msgstr "Commuta la compleció"
+
+#: ../src/task.blp:72
+msgid "Restore"
+msgstr "Restableix"
+
+#: ../src/task.blp:88
+msgid "Open Properties"
+msgstr ""
+
+#: ../src/task.blp:124
+msgid "Uncompleted Sub-Tasks"
+msgstr ""
+
+#: ../src/task.blp:134
+msgid "Toggle Sub-Tasks Entry"
+msgstr "Commuta l’entrada de subtasques"
+
+#: ../src/task.blp:149
+msgid "Task Menu"
+msgstr ""
+
+#: ../src/task.blp:158 ../src/task-properties.blp:21
+msgid "Properties"
+msgstr "Propietats"
+
+#: ../src/task.blp:159 ../src/task.blp:261 ../src/task-properties.blp:131
+msgid "Notes"
+msgstr "Notes"
+
+#: ../src/task.blp:160 ../src/task-properties.blp:158
+msgid "Tags"
+msgstr "Etiquetes"
+
+#: ../src/task.blp:164
+msgid "Edit Text"
+msgstr "Edita el text"
+
+#: ../src/task.blp:165
+msgid "Copy Text"
+msgstr "Copia el text"
+
+#: ../src/task.blp:169 ../src/task-list.blp:129
+msgid "Export as \".ics\""
+msgstr "Exporta com a «.ics»"
+
+#: ../src/task.blp:173
+msgid "Cancel / Restore"
+msgstr "Cancel·la / restaura"
+
+#: ../src/task.blp:208 ../src/task-list.blp:100 ../src/task-properties.blp:71
+msgid "Priority"
+msgstr "Prioritat"
+
+#: ../src/task.blp:223
+msgid "Start"
+msgstr "Inici"
+
+#: ../src/task.blp:224 ../src/task-list.blp:88 ../src/task-properties.blp:59
+msgid "Start Date"
+msgstr "Data d’inici"
+
+#: ../src/task.blp:239
+msgid "Due"
+msgstr "Venciment"
+
+#: ../src/task.blp:240 ../src/task-list.blp:94 ../src/task-properties.blp:63
+msgid "Due Date"
+msgstr "Data de venciment"
+
+#: ../src/task.blp:271 ../src/task.blp:277 ../src/task-properties.blp:116
+msgid "Attachments"
+msgstr "Adjunts"
+
+#: ../src/task.blp:323
+msgid ""
+"Add new Sub-Task.\n"
+"\n"
+"<i>Ctrl+Return</i> - Insert new line.\n"
+"\n"
+"<b>Inline properties syntax:</b>\n"
+"\n"
+"<b>##tag</b>  Add tag.\n"
+"<b>#pN</b>     Set priority. <b>N</b> is number in range <b>0..9</b>."
+msgstr ""
+
+#: ../src/task.blp:356 ../src/task-list.blp:265
+msgid "Add Task"
+msgstr "Afegir una tasca nova"
+
+#: ../src/task-list.blp:30
+msgid "Toggle Sidebar (Ctrl+B)"
+msgstr ""
+
+#: ../src/task-list.blp:45
+msgid "Sort / Filter (Ctrl+Shift+F)"
+msgstr ""
+
+#: ../src/task-list.blp:49
+msgid "Show Tasks"
+msgstr "Mostra les tasques"
+
+#: ../src/task-list.blp:52
+msgid "Completed"
+msgstr "Completada"
+
+#: ../src/task-list.blp:57
+msgid "Cancelled"
+msgstr "Cancel·lades"
+
+#: ../src/task-list.blp:63
+msgid "Sort Order"
+msgstr "Ordre de classificació"
+
+#: ../src/task-list.blp:66
+msgid "Descending"
+msgstr "Descendent"
+
+#: ../src/task-list.blp:72
+msgid "Ascending"
+msgstr "Ascendent"
+
+#: ../src/task-list.blp:79
+msgid "Sort By"
+msgstr "Ordena per"
+
+#: ../src/task-list.blp:82
+msgid "Created"
+msgstr "Creat"
+
+#: ../src/task-list.blp:119
+msgid "Task List Menu (Ctrl+M)"
+msgstr ""
+
+#: ../src/task-list.blp:125
+msgid "Rename List"
+msgstr "Reanomena la llista"
+
+#: ../src/task-list.blp:130
+msgid "Print"
+msgstr "Imprimeix"
+
+#: ../src/task-list.blp:134
+msgid "Delete Completed"
+msgstr "Suprimeix les tasques completades"
+
+#: ../src/task-list.blp:135
+msgid "Delete Cancelled"
+msgstr "Suprimeix les tasques cancel·lades"
+
+#: ../src/task-list.blp:139
+msgid "Delete List"
+msgstr "Suprimeix la llista"
+
+#: ../src/task-list.blp:156
+msgid "Search (Ctrl+F)"
+msgstr "Cerca (Ctrl+F)"
+
+#: ../src/task-list.blp:195
+msgid "No Tasks"
+msgstr "Cap tasca"
+
+#: ../src/task-list.blp:235
+msgid ""
+"<i>Ctrl+Return</i> - Insert new line\n"
+"\n"
+"<b>Inline properties syntax:</b>\n"
+"\n"
+"<b>##tag</b>  Add tag.\n"
+"<b>#pN</b>     Set priority. <b>N</b> is number in range <b>0..9</b>."
+msgstr ""
+
+#: ../src/task-list.blp:283
+msgid "Loading Tasks"
+msgstr "S’estan carregant les tasques"
+
+#: ../src/task-properties.blp:26
+msgid "Description"
+msgstr ""
+
+#: ../src/task-properties.blp:30
+msgid "Undo Changes"
+msgstr ""
+
+#: ../src/task-properties.blp:56
+msgid "Date and Time"
+msgstr "Data i hora"
+
+#: ../src/task-properties.blp:74
+msgid "Level"
+msgstr ""
+
+#: ../src/task-properties.blp:78
+msgid "None"
+msgstr "Cap"
+
+#: ../src/task-properties.blp:79
+msgid "Low"
+msgstr "Baixa"
+
+#: ../src/task-properties.blp:80
+msgid "Medium"
+msgstr "Mitjana"
+
+#: ../src/task-properties.blp:81
+msgid "High"
+msgstr "Alta"
+
+#: ../src/task-properties.blp:88
+msgid "Color"
+msgstr ""
+
+#: ../src/task-properties.blp:91
+msgid "Task Accent Color"
+msgstr ""
+
+#: ../src/task-properties.blp:104
+msgid "Clear Color"
+msgstr ""
+
+#: ../src/task-properties.blp:121
+msgid "Add Attachment"
+msgstr "Afig un adjunt"
+
+#: ../src/task-properties.blp:164
+msgid "New Tag"
+msgstr "Etiqueta nova"
+
+#: ../src/window.blp:40
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+#: ../src/window.blp:47
+msgid "Content"
+msgstr "Contingut"
