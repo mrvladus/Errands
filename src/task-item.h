@@ -37,7 +37,7 @@ icalcomponent *errands_task_item_get_ical(ErrandsTaskItem *self);
 gboolean errands_task_item_get_completed(ErrandsTaskItem *self);
 gboolean errands_task_item_get_cancelled(ErrandsTaskItem *self);
 guint errands_task_item_get_priority(ErrandsTaskItem *self);
-const char *errands_task_item_get_priority_as_string(ErrandsTaskItem *self);
+
 // Get priority as translated string
 const char *errands_task_item_get_priority_as_tstring(ErrandsTaskItem *self);
 const char *errands_task_item_get_color(ErrandsTaskItem *self);

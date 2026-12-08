@@ -35,9 +35,9 @@ static void on_rgba_changed_cb(ErrandsTaskProperties *self, GParamSpec *pspec, E
 
 // Row of the priority combo for an iCalendar PRIORITY (0 = none, 1..9)
 static guint priority_to_row(guint priority) {
-  if (priority >= 1 && priority <= 3) return 1;
-  if (priority >= 4 && priority <= 7) return 2;
-  if (priority >= 8) return 3;
+  if (priority > 5) return 1;
+  if (priority == 5) return 2;
+  if (priority > 0 && priority < 5) return 3;
   return 0;
 }
 
@@ -345,9 +345,9 @@ void errands_task_properties_close(ErrandsTaskProperties *self) {
   // back changed e.g. Tasks.org's medium priority 5 to 6 and re-uploaded the task whenever it was merely opened.
   guint priority = adw_combo_row_get_selected(self->priority);
   if (priority != priority_to_row(errands_task_item_get_priority(self->item))) {
-    if (priority == 3) priority = 9;
-    else if (priority == 2) priority = 6;
-    else if (priority == 1) priority = 1;
+    if (priority == 3) priority = 1;
+    else if (priority == 2) priority = 5;
+    else if (priority == 1) priority = 9;
     errands_task_item_set_priority(self->item, priority);
   }
 
