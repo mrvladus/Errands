@@ -408,9 +408,11 @@ static void errands_task_item_class_init(ErrandsTaskItemClass *klass) {
 }
 
 static void errands_task_item_init(ErrandsTaskItem *self) {
-  g_signal_connect_swapped(state.settings, "notify::tags", G_CALLBACK(on_global_tags_changed_cb), self);
-  g_signal_connect_swapped(state.settings, "notify::show-completed", G_CALLBACK(errands_task_item_update), self);
-  g_signal_connect_swapped(state.settings, "notify::show-cancelled", G_CALLBACK(errands_task_item_update), self);
+  g_signal_connect_object(state.settings, "notify::tags", G_CALLBACK(on_global_tags_changed_cb), self, G_CONNECT_SWAPPED);
+  g_signal_connect_object(state.settings, "notify::show-completed", G_CALLBACK(errands_task_item_update), self,
+                          G_CONNECT_SWAPPED);
+  g_signal_connect_object(state.settings, "notify::show-cancelled", G_CALLBACK(errands_task_item_update), self,
+                          G_CONNECT_SWAPPED);
 }
 
 // --- PRIVATE --- //
@@ -664,7 +666,7 @@ void errands_task_item_schedule_rrule_check(ErrandsTaskItem *self) {
 }
 
 void errands_task_item_update(ErrandsTaskItem *self) {
-  g_assert_nonnull(self);
+  if (!self || !self->children_model) return;
 
   bool show_completed = errands_settings_get_show_completed(state.settings);
   bool show_cancelled = errands_settings_get_show_cancelled(state.settings);
