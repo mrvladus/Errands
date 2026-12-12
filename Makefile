@@ -25,7 +25,7 @@
 # --- Project info --- #
 
 NAME    = errands
-VERSION = 51.3
+VERSION = 51.3.1
 CC 		= gcc
 
 # --- Project directories --- #

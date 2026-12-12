@@ -83,18 +83,6 @@ static inline gchar *caldav__uid_from_href(const gchar *href) {
   return g_strdup(slash ? slash + 1 : s);
 }
 
-static void list_tasks(ECalClient *client) {
-  g_autoptr(GError) error = NULL;
-  GSList *objects = NULL;
-  if (!e_cal_client_get_object_list_sync(client, "#t", &objects, NULL, &error))
-    g_error("e_cal_client_get_object_list_sync(): %s", error->message);
-  for (GSList *link = objects; link != NULL; link = link->next) {
-    ICalComponent *component = link->data;
-    printf("\n%s\n", i_cal_component_as_ical_string(component));
-  }
-  e_client_util_free_object_slist(objects);
-}
-
 static gchar *caldav__make_calendar_href(const gchar *calendar_home, const char *uid) {
   g_assert_nonnull(calendar_home);
   g_assert(*calendar_home);

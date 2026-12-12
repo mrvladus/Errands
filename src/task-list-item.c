@@ -251,82 +251,38 @@ void errands_task_list_item_delete(ErrandsTaskListItem *self) {
   g_list_store_remove_data(task_lists_model, self);
 }
 
-int errands_task_list_item_delete_completed(ErrandsTaskListItem *self) {
+gboolean errands_task_list_item_delete_completed(ErrandsTaskListItem *self) {
   g_assert_nonnull(self);
   g_assert(ERRANDS_IS_TASK_LIST_ITEM(self));
 
-  GListModel *model = G_LIST_MODEL(self->tasks);
-  int deleted_n = 0;
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(model, i);
-    icalcomponent *ical = errands_task_item_get_ical(item);
-    if (!errands_data_is_completed(ical)) continue;
-    errands_data_set_deleted(ical, true);
-    deleted_n++;
-    deleted_n += errands_task_item_delete_completed(item);
+  gboolean deleted = FALSE;
+  for_range(i, 0, g_list_model_get_n_items(G_LIST_MODEL(self->tasks))) {
+    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(G_LIST_MODEL(self->tasks), i);
+    deleted |= errands_task_item_delete(item, ERRANDS_DELETION_FILTER_COMPLETED);
   }
-  if (deleted_n > 0) {
+  if (deleted) {
     errands_task_list_item_update_count(self);
     errands_task_list_item_save(self);
   }
 
-  return deleted_n;
+  return deleted;
 }
 
-int errands_task_list_item_delete_cancelled(ErrandsTaskListItem *self) {
+gboolean errands_task_list_item_delete_cancelled(ErrandsTaskListItem *self) {
   g_assert_nonnull(self);
   g_assert(ERRANDS_IS_TASK_LIST_ITEM(self));
 
-  GListModel *model = G_LIST_MODEL(self->tasks);
-  int deleted_n = 0;
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(model, i);
-    icalcomponent *ical = errands_task_item_get_ical(item);
-    if (!errands_data_get_cancelled(ical)) continue;
-    errands_data_set_deleted(ical, true);
-    deleted_n++;
-    deleted_n += errands_task_item_delete_cancelled(item);
+  gboolean deleted = FALSE;
+  for_range(i, 0, g_list_model_get_n_items(G_LIST_MODEL(self->tasks))) {
+    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(G_LIST_MODEL(self->tasks), i);
+    deleted |= errands_task_item_delete(item, ERRANDS_DELETION_FILTER_COMPLETED);
   }
-  if (deleted_n > 0) {
+  if (deleted) {
     errands_task_list_item_update_count(self);
     errands_task_list_item_save(self);
   }
 
-  return deleted_n;
-}
-
-void errands_task_list_item_remove_deleted_tasks(ErrandsTaskListItem *self) {
-  g_assert_nonnull(self);
-  g_assert(ERRANDS_IS_TASK_LIST_ITEM(self));
-
-  bool sync_enabled = errands_settings_get_sync_enabled(state.settings);
-  GListModel *model = G_LIST_MODEL(self->tasks);
-  int deleted_n = 0;
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(model, i);
-    deleted_n += errands_task_item_remove_deleted_tasks(item);
-    icalcomponent *ical = errands_task_item_get_ical(item);
-    bool deleted = errands_data_get_deleted(ical);
-    bool synced = errands_data_get_synced(ical);
-    if (deleted && (synced || !sync_enabled)) {
-      icalcomponent_remove_component(self->ical, ical);
-      g_list_store_remove(self->tasks, i--);
-      deleted_n++;
-    }
-  }
-
-  g_autoptr(GPtrArray) components = vcalendar_to_array(self->ical);
-  for (guint i = 0; components && i < components->len; i++) {
-    icalcomponent *component = g_ptr_array_index(components, i);
-    if (!errands_data_get_deleted(component) || !errands_data_get_synced(component)) continue;
-    icalcomponent_remove_component(self->ical, component);
-    deleted_n++;
-  }
-
-  if (deleted_n > 0) {
-    errands_task_list_item_save(self);
-    g_debug("Removed %d deleted tasks\n", deleted_n);
-  }
+  return deleted;
 }
 
 struct ErrandsTaskItem *errands_task_list_item_create_task(ErrandsTaskListItem *self, struct ErrandsTaskItem *parent,

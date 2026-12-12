@@ -229,8 +229,8 @@ static inline bool merge_tasks(icalcomponent *old, icalcomponent *new) {
     icaltimetype old_due = errands_data_get_due(old), new_due = errands_data_get_due(new);
     if (icaltime_is_null_time(old_due)) old_due = errands_data_get_start(old);
     if (icaltime_is_null_time(new_due)) new_due = errands_data_get_start(new);
-    remote_is_later_instance = !icaltime_is_null_time(old_due) && !icaltime_is_null_time(new_due) &&
-                               icaltime_compare(new_due, old_due) > 0;
+    remote_is_later_instance =
+        !icaltime_is_null_time(old_due) && !icaltime_is_null_time(new_due) && icaltime_compare(new_due, old_due) > 0;
   }
   if (!remote_is_later_instance && icaltime_compare(new_changed, old_changed) <= 0) return false;
 
@@ -412,12 +412,11 @@ static gboolean remote_event_idle_cb(gpointer user_data) {
     g_message("Sync: Task '%s' removed from remote list '%s'", data->uid, list_uid);
     // Hold a reference: errands_task_item_delete() removes the item from its model
     g_autoptr(ErrandsTaskItem) removed = g_object_ref(task);
-    errands_task_item_delete(removed);
+    errands_task_item_delete(removed, ERRANDS_DELETION_FILTER_ANY);
     // Already gone on the server: a DELETE of our own would fail with "not found"
     cancel_queued_push(data->uid, PUSH_OBJ_TASK_DELETE);
     icalcomponent *ical = errands_task_item_get_ical(removed);
     errands_data_set_synced(ical, true);
-    errands_task_list_item_remove_deleted_tasks(list);
     errands_task_list_item_save(list);
     errands_task_list_item_update_count(list);
     errands_sidebar_update_filter_rows();
@@ -472,7 +471,7 @@ static void obj_pushed_idle_cb(gpointer user_data) {
     if (o->pushed) {
       // Gone from the server: drop the local tombstone. The item was already removed from the task model
       // by errands_task_item_delete(), so nothing else would ever purge it from the list's ical.
-      errands_task_list_item_remove_deleted_tasks(list);
+      // errands_task_list_item_remove_deleted_tasks(list);
       o->count = 0; // A deleted task has nothing left to upload
     }
     errands_task_list_item_save(list);

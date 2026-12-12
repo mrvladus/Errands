@@ -364,26 +364,24 @@ static void on_action_rename_cb(GSimpleAction *action, GVariant *param, ErrandsT
 
 static void on_action_delete_completed_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self) {
   if (!self->item) return;
-  int deleted_n = errands_task_list_item_delete_completed(self->item);
-  if (deleted_n == 0) {
+  gboolean deleted = errands_task_list_item_delete_completed(self->item);
+  if (!deleted) {
     errands_window_add_toast(_("No tasks to delete"), 2);
     return;
   }
-  errands_task_list_item_remove_deleted_tasks(self->item);
   errands_task_list_filter(self, GTK_FILTER_CHANGE_DIFFERENT);
-  errands_window_add_toast(tmp_str_printf(ngettext("Deleted %d task", "Deleted %d tasks", deleted_n), deleted_n), 2);
+  errands_window_add_toast(tmp_str_printf(_("Tasks deleted")), 2);
 }
 
 static void on_action_delete_cancelled_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self) {
   if (!self->item) return;
-  int deleted_n = errands_task_list_item_delete_cancelled(self->item);
-  if (deleted_n == 0) {
+  gboolean deleted = errands_task_list_item_delete_cancelled(self->item);
+  if (!deleted) {
     errands_window_add_toast(_("No tasks to delete"), 2);
     return;
   }
-  errands_task_list_item_remove_deleted_tasks(self->item);
   errands_task_list_filter(self, GTK_FILTER_CHANGE_DIFFERENT);
-  errands_window_add_toast(tmp_str_printf(ngettext("Deleted %d task", "Deleted %d tasks", deleted_n), deleted_n), 2);
+  errands_window_add_toast(tmp_str_printf(_("Tasks deleted")), 2);
 }
 
 static void on_action_delete_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self) {

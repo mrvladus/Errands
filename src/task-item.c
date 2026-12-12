@@ -707,78 +707,25 @@ void errands_task_item_remove_tag(ErrandsTaskItem *self, const char *tag) {
   errands_task_item_set_tags(self, tags);
 }
 
-void errands_task_item_delete(ErrandsTaskItem *self) {
+gboolean errands_task_item_delete(ErrandsTaskItem *self, ErrandsDeletionFilter filter) {
   g_assert_nonnull(self);
   g_assert(ERRANDS_IS_TASK_ITEM(self));
 
-  errands_data_set_deleted(self->ical, true);
-  errands_sync_push_task(self);
-  GListModel *model = G_LIST_MODEL(self->children_model);
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(model, i);
-    errands_task_item_delete(item);
+  gboolean deleted = FALSE;
+  for_range(i, 0, g_list_model_get_n_items(G_LIST_MODEL(self->children_model))) {
+    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(G_LIST_MODEL(self->children_model), i);
+    deleted |= errands_task_item_delete(item, filter);
   }
-  if (!self->parent) g_list_store_remove_data(self->list->tasks, self);
-  else g_list_store_remove_data(self->parent->children_model, self);
-  errands_task_list_item_save(self->list);
-}
-
-int errands_task_item_delete_completed(ErrandsTaskItem *self) {
-  g_return_val_if_fail(self, 0);
-
-  GListModel *model = G_LIST_MODEL(self->children_model);
-  int deleted_n = 0;
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(model, i);
-    icalcomponent *ical = errands_task_item_get_ical(item);
-    CONTINUE_IF(!errands_data_is_completed(ical));
-    errands_data_set_deleted(ical, true);
-    deleted_n++;
-    deleted_n += errands_task_item_delete_cancelled(item);
+  if (filter == ERRANDS_DELETION_FILTER_ANY || (filter == ERRANDS_DELETION_FILTER_COMPLETED && self->completed) ||
+      (filter == ERRANDS_DELETION_FILTER_CANCELLED && self->cancelled)) {
+    errands_data_set_deleted(self->ical, true);
+    errands_sync_push_task(self);
+    g_list_store_remove_data(!self->parent ? self->list->tasks : self->parent->children_model, self);
+    deleted = TRUE;
   }
-  if (deleted_n > 0) errands_task_item_update(self);
+  if (deleted) errands_task_list_item_save(self->list);
 
-  return deleted_n;
-}
-
-int errands_task_item_delete_cancelled(ErrandsTaskItem *self) {
-  g_return_val_if_fail(self, 0);
-
-  GListModel *model = G_LIST_MODEL(self->children_model);
-  int deleted_n = 0;
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(model, i);
-    icalcomponent *ical = errands_task_item_get_ical(item);
-    CONTINUE_IF(!errands_data_get_cancelled(ical));
-    errands_data_set_deleted(ical, true);
-    deleted_n++;
-    deleted_n += errands_task_item_delete_cancelled(item);
-  }
-  if (deleted_n > 0) errands_task_item_update(self);
-
-  return deleted_n;
-}
-
-int errands_task_item_remove_deleted_tasks(ErrandsTaskItem *self) {
-  g_return_val_if_fail(self, 0);
-
-  bool sync_enabled = errands_settings_get_sync_enabled(state.settings);
-  GListModel *model = G_LIST_MODEL(self->children_model);
-  int deleted_n = 0;
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskItem) item = g_list_model_get_item(model, i);
-    deleted_n += errands_task_item_remove_deleted_tasks(item);
-    icalcomponent *ical = errands_task_item_get_ical(item);
-    bool deleted = errands_data_get_deleted(ical);
-    bool synced = errands_data_get_synced(ical);
-    if (deleted && (synced || !sync_enabled)) {
-      icalcomponent_remove_component(self->list->ical, item->ical);
-      g_list_store_remove(self->children_model, i--);
-      deleted_n++;
-    }
-  }
-  if (deleted_n > 0) errands_task_item_update(self);
-  return deleted_n;
+  return deleted;
 }
 
 ErrandsTaskItem *errands_task_item_create_task(ErrandsTaskItem *parent, const char *text) {
@@ -831,7 +778,7 @@ bool errands_task_item_move(ErrandsTaskItem *self, ErrandsTaskItem *parent, Erra
     // Clone the entire hierarchy into the new calendar.
     clone_task_tree(self, list, parent ? parent->uid : NULL);
     // Delete old tasks (queues remote deletions recursively).
-    errands_task_item_delete(self);
+    errands_task_item_delete(self, ERRANDS_DELETION_FILTER_ANY);
     // Create the new hierarchy (queues remote additions recursively).
     icalcomponent *clone = find_icalcomponent_by_uid(list, self->uid);
     g_assert_nonnull(clone);

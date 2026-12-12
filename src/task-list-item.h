@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "glib.h"
 #include <gdk/gdk.h>
 #include <gio/gio.h>
 #include <libical-glib/libical-glib.h>
@@ -33,9 +34,8 @@ void errands_task_list_item_update_count(ErrandsTaskListItem *self);
 void errands_task_list_item_save(ErrandsTaskListItem *self);
 void errands_task_list_item_save_now(ErrandsTaskListItem *self);
 void errands_task_list_item_delete(ErrandsTaskListItem *self);
-int errands_task_list_item_delete_completed(ErrandsTaskListItem *self);
-int errands_task_list_item_delete_cancelled(ErrandsTaskListItem *self);
-void errands_task_list_item_remove_deleted_tasks(ErrandsTaskListItem *self);
+gboolean errands_task_list_item_delete_completed(ErrandsTaskListItem *self);
+gboolean errands_task_list_item_delete_cancelled(ErrandsTaskListItem *self);
 // Creates a new task item with the given text, saves the list and adds it to the list children model.
 struct ErrandsTaskItem *errands_task_list_item_create_task(ErrandsTaskListItem *self, struct ErrandsTaskItem *parent,
                                                            const char *text);
