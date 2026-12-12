@@ -60,6 +60,27 @@
     <display_length compare="ge">360</display_length>
   </requires>
   <releases>
+    <release version="51.3.1" date="2026-12-12">
+        <description translate="no">
+            <ul>
+                <li>Tags are sorted alphabetically now</li>
+                <li>Internal priority handling according to RFC5545</li>
+                <li>Fixed deletion of completed / cancelled tasks</li>
+                <li>Fixed Today view bugs</li>
+                <li>Fixed crash after deleting task and refiltering list</li>
+            </ul>
+            <p>Added / Updated translations:</p>
+            <ul>
+                <li>Catalan</li>
+                <li>Slovenian</li>
+                <li>Ukrainian</li>
+                <li>Chinese</li>
+                <li>Georgian</li>
+                <li>Brazilian Portuguese</li>
+            </ul>
+            <p>Thanks to everyone on Damned Lies!</p>
+        </description>
+    </release>
     <release version="51.3" date="2026-12-05">
         <description translate="no">
             <ul>
