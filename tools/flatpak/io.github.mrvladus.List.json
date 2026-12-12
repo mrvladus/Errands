@@ -73,7 +73,7 @@
         {
           "type": "git",
           "url": "https://github.com/libical/libical.git",
-          "tag": "v4.0.7"
+          "tag": "v4.0.9"
         }
       ]
     },
@@ -117,7 +117,7 @@
         {
           "type": "git",
           "url": "https://github.com/mrvladus/Errands.git",
-          "tag": "51.2"
+          "tag": "51.3.1"
         }
       ]
     }
