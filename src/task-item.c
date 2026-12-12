@@ -756,7 +756,12 @@ bool errands_task_item_export(ErrandsTaskItem *self, const char *path) {
   return true;
 }
 
-bool errands_task_item_is_due(ErrandsTaskItem *self) { return errands_data_is_due(self->ical); }
+gboolean errands_task_item_is_due(ErrandsTaskItem *self) {
+  if (!errands_settings_get_show_completed(state.settings) && self->completed) return FALSE;
+  if (!errands_settings_get_show_cancelled(state.settings) && self->cancelled) return FALSE;
+
+  return errands_data_is_due(self->ical);
+}
 
 bool errands_task_item_move(ErrandsTaskItem *self, ErrandsTaskItem *parent, ErrandsTaskListItem *list) {
   g_assert_nonnull(self);

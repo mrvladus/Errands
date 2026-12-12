@@ -23,7 +23,7 @@ ErrandsTaskItem *errands_task_item_create_task(ErrandsTaskItem *parent, const ch
 
 // Update "uncompleted-count" and "has-no-children" properties
 void errands_task_item_update(ErrandsTaskItem *self);
-bool errands_task_item_is_due(ErrandsTaskItem *self);
+gboolean errands_task_item_is_due(ErrandsTaskItem *self);
 void errands_task_item_add_tag(ErrandsTaskItem *self, const char *tag);
 void errands_task_item_remove_tag(ErrandsTaskItem *self, const char *tag);
 // Delete task recursively.
