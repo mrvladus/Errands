@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Errands main\n"
 "Report-Msgid-Bugs-To: https://github.com/mrvladus/Errands/issues\n"
-"POT-Creation-Date: 2026-12-05 13:53+0000\n"
-"PO-Revision-Date: 2026-12-05 22:16+0100\n"
+"POT-Creation-Date: 2026-12-12 17:25+0000\n"
+"PO-Revision-Date: 2026-12-13 12:46+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <Slovenian>\n"
 "Language: sl\n"
@@ -32,7 +32,7 @@ msgstr "Martin Srebotnjak <miles@filmsi.net>"
 msgid "Select Color"
 msgstr "Izberite barvo"
 
-#: ../src/rrule-row.c:178 ../src/task-item.c:976
+#: ../src/rrule-row.c:178 ../src/task-item.c:922
 #, c-format
 msgid "Every second"
 msgid_plural "Every %d seconds"
@@ -41,7 +41,7 @@ msgstr[1] "Vsako %d sekundo"
 msgstr[2] "Vsaki %d sekundi"
 msgstr[3] "Vsake %d sekunde"
 
-#: ../src/rrule-row.c:178 ../src/task-item.c:977
+#: ../src/rrule-row.c:178 ../src/task-item.c:923
 #, c-format
 msgid "Every minute"
 msgid_plural "Every %d minutes"
@@ -50,7 +50,7 @@ msgstr[1] "Vsako %d minuto"
 msgstr[2] "Vsaki %d minuti"
 msgstr[3] "Vsake %d minute"
 
-#: ../src/rrule-row.c:179 ../src/task-item.c:978
+#: ../src/rrule-row.c:179 ../src/task-item.c:924
 #, c-format
 msgid "Every hour"
 msgid_plural "Every %d hours"
@@ -59,7 +59,7 @@ msgstr[1] "Vsako %d uro"
 msgstr[2] "Vsaki %d uri"
 msgstr[3] "Vsake %d ure"
 
-#: ../src/rrule-row.c:179 ../src/task-item.c:979
+#: ../src/rrule-row.c:179 ../src/task-item.c:925
 #, c-format
 msgid "Every day"
 msgid_plural "Every %d days"
@@ -68,7 +68,7 @@ msgstr[1] "Vsak %d dan"
 msgstr[2] "Vsaka %d dneva"
 msgstr[3] "Vsake %d dni"
 
-#: ../src/rrule-row.c:180 ../src/task-item.c:980
+#: ../src/rrule-row.c:180 ../src/task-item.c:926
 #, c-format
 msgid "Every week"
 msgid_plural "Every %d weeks"
@@ -77,7 +77,7 @@ msgstr[1] "Vsak %d teden"
 msgstr[2] "Vsaka %d tedna"
 msgstr[3] "Vsake %d tedne"
 
-#: ../src/rrule-row.c:180 ../src/task-item.c:981
+#: ../src/rrule-row.c:180 ../src/task-item.c:927
 #, c-format
 msgid "Every month"
 msgid_plural "Every %d months"
@@ -86,7 +86,7 @@ msgstr[1] "Vsak %d mesec"
 msgstr[2] "Vsaka %d meseca"
 msgstr[3] "Vsake %d mesece"
 
-#: ../src/rrule-row.c:181 ../src/task-item.c:982
+#: ../src/rrule-row.c:181 ../src/task-item.c:928
 #, c-format
 msgid "Every year"
 msgid_plural "Every %d years"
@@ -117,7 +117,7 @@ msgstr "Seznama ni moč naložiti. Je nepravilen ali pa že obstaja"
 msgid "Added remote task list: %s"
 msgstr "Dodan oddaljeni seznam nalog: %s"
 
-#: ../src/sync.c:633
+#: ../src/sync.c:632
 msgid "Sync Failed"
 msgstr "Usklajevanje je spodletelo"
 
@@ -139,40 +139,40 @@ msgstr "Kopirano na odložišče"
 msgid "Failed to Export"
 msgstr "Izvoz ni uspel"
 
-#: ../src/task.c:405 ../src/task-list.c:349
+#: ../src/task.c:405 ../src/task-list.c:353
 msgid "Exported"
 msgstr "izvoženo"
 
-#: ../src/task-item.c:820
+#: ../src/task-item.c:774
 msgid "Can't make task a sub-task of itself."
 msgstr "Naloge ni možno definirati kot podnaloge same sebe."
 
-#: ../src/task-item.c:941
-msgctxt "Priority"
-msgid "Low"
-msgstr "Nizka"
-
-#: ../src/task-item.c:942
-msgctxt "Priority"
-msgid "Medium"
-msgstr "Srednja"
-
-#: ../src/task-item.c:943
+#: ../src/task-item.c:887
 msgctxt "Priority"
 msgid "High"
 msgstr "Visoka"
 
-#: ../src/task-item.c:944
+#: ../src/task-item.c:888
+msgctxt "Priority"
+msgid "Medium"
+msgstr "Srednja"
+
+#: ../src/task-item.c:889
+msgctxt "Priority"
+msgid "Low"
+msgstr "Nizka"
+
+#: ../src/task-item.c:890
 msgctxt "Priority"
 msgid "None"
 msgstr "Brez"
 
-#: ../src/task-item.c:993
+#: ../src/task-item.c:939
 #, c-format
 msgid " until %s"
 msgstr "do %s"
 
-#: ../src/task-item.c:994
+#: ../src/task-item.c:940
 #, c-format
 msgid " once"
 msgid_plural " %d times"
@@ -181,28 +181,23 @@ msgstr[1] " %d-krat"
 msgstr[2] " %d-krat"
 msgstr[3] " %d-krat"
 
-#: ../src/task-list.c:338 ../src/task-list.c:343
+#: ../src/task-list.c:342 ../src/task-list.c:347
 msgid "Export failed"
 msgstr "Izvoz ni uspel"
 
-#: ../src/task-list.c:369 ../src/task-list.c:381
+#: ../src/task-list.c:373 ../src/task-list.c:384
 msgid "No tasks to delete"
 msgstr "Ni nalog za brisanje"
 
-#: ../src/task-list.c:374 ../src/task-list.c:386
-#, c-format
-msgid "Deleted %d task"
-msgid_plural "Deleted %d tasks"
-msgstr[0] "Izbrisanih %d nalog"
-msgstr[1] "Izbrisana %d naloga"
-msgstr[2] "Izbrisani %d nalogi"
-msgstr[3] "Izbrisane %d naloge"
+#: ../src/task-list.c:377 ../src/task-list.c:388
+msgid "Tasks deleted"
+msgstr "Naloge so izbrisane"
 
-#: ../src/task-list.c:533 ../src/sidebar.blp:137
+#: ../src/task-list.c:535 ../src/sidebar.blp:137
 msgid "All Tasks"
 msgstr "Vse naloge"
 
-#: ../src/task-list.c:537 ../src/sidebar.blp:153
+#: ../src/task-list.c:539 ../src/sidebar.blp:153
 msgid "Tasks for Today"
 msgstr "Naloge za danes"
 
