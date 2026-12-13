@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: errands\n"
 "Report-Msgid-Bugs-To: https://github.com/mrvladus/Errands/issues\n"
-"POT-Creation-Date: 2026-12-05 13:53+0000\n"
-"PO-Revision-Date: 2026-12-06 07:18-0300\n"
+"POT-Creation-Date: 2026-12-12 17:25+0000\n"
+"PO-Revision-Date: 2026-12-13 09:37-0300\n"
 "Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
@@ -41,49 +41,49 @@ msgstr ""
 msgid "Select Color"
 msgstr "Selecionar cor"
 
-#: ../src/rrule-row.c:178 ../src/task-item.c:976
+#: ../src/rrule-row.c:178 ../src/task-item.c:922
 #, c-format
 msgid "Every second"
 msgid_plural "Every %d seconds"
 msgstr[0] "A cada segundo"
 msgstr[1] "A cada %d segundos"
 
-#: ../src/rrule-row.c:178 ../src/task-item.c:977
+#: ../src/rrule-row.c:178 ../src/task-item.c:923
 #, c-format
 msgid "Every minute"
 msgid_plural "Every %d minutes"
 msgstr[0] "A cada minuto"
 msgstr[1] "A cada %d minutos"
 
-#: ../src/rrule-row.c:179 ../src/task-item.c:978
+#: ../src/rrule-row.c:179 ../src/task-item.c:924
 #, c-format
 msgid "Every hour"
 msgid_plural "Every %d hours"
 msgstr[0] "A cada hora"
 msgstr[1] "A cada %d horas"
 
-#: ../src/rrule-row.c:179 ../src/task-item.c:979
+#: ../src/rrule-row.c:179 ../src/task-item.c:925
 #, c-format
 msgid "Every day"
 msgid_plural "Every %d days"
 msgstr[0] "A cada dia"
 msgstr[1] "A cada %d dias"
 
-#: ../src/rrule-row.c:180 ../src/task-item.c:980
+#: ../src/rrule-row.c:180 ../src/task-item.c:926
 #, c-format
 msgid "Every week"
 msgid_plural "Every %d weeks"
 msgstr[0] "A cada semana"
 msgstr[1] "A cada %d semanas"
 
-#: ../src/rrule-row.c:180 ../src/task-item.c:981
+#: ../src/rrule-row.c:180 ../src/task-item.c:927
 #, c-format
 msgid "Every month"
 msgid_plural "Every %d months"
 msgstr[0] "A cada mês"
 msgstr[1] "A cada %d meses"
 
-#: ../src/rrule-row.c:181 ../src/task-item.c:982
+#: ../src/rrule-row.c:181 ../src/task-item.c:928
 #, c-format
 msgid "Every year"
 msgid_plural "Every %d years"
@@ -112,7 +112,7 @@ msgstr "Não pode carregar lista. Está incorreta ou já existe"
 msgid "Added remote task list: %s"
 msgstr "Lista de tarefas remota adicionada: %s"
 
-#: ../src/sync.c:633
+#: ../src/sync.c:632
 msgid "Sync Failed"
 msgstr "Falha ao sincronizar"
 
@@ -134,66 +134,63 @@ msgstr "Copiado para a área de transferência"
 msgid "Failed to Export"
 msgstr "Falha ao exportar"
 
-#: ../src/task.c:405 ../src/task-list.c:349
+#: ../src/task.c:405 ../src/task-list.c:353
 msgid "Exported"
 msgstr "Exportado"
 
-#: ../src/task-item.c:820
+#: ../src/task-item.c:774
 msgid "Can't make task a sub-task of itself."
 msgstr "Não pode fazer da tarefa uma subtarefa de si mesma."
 
-#: ../src/task-item.c:941
-msgctxt "Priority"
-msgid "Low"
-msgstr "Baixa"
-
-#: ../src/task-item.c:942
-msgctxt "Priority"
-msgid "Medium"
-msgstr "Média"
-
-#: ../src/task-item.c:943
+#: ../src/task-item.c:887
 msgctxt "Priority"
 msgid "High"
 msgstr "Alta"
 
-#: ../src/task-item.c:944
+#: ../src/task-item.c:888
+msgctxt "Priority"
+msgid "Medium"
+msgstr "Média"
+
+#: ../src/task-item.c:889
+msgctxt "Priority"
+msgid "Low"
+msgstr "Baixa"
+
+#: ../src/task-item.c:890
 msgctxt "Priority"
 msgid "None"
 msgstr "Nenhum"
 
-#: ../src/task-item.c:993
+#: ../src/task-item.c:939
 #, c-format
 msgid " until %s"
 msgstr "até %s"
 
-#: ../src/task-item.c:994
+#: ../src/task-item.c:940
 #, c-format
 msgid " once"
 msgid_plural " %d times"
 msgstr[0] "uma vez"
 msgstr[1] "%d vezes"
 
-#: ../src/task-list.c:338 ../src/task-list.c:343
+#: ../src/task-list.c:342 ../src/task-list.c:347
 msgid "Export failed"
 msgstr "Falha na exportação"
 
-#: ../src/task-list.c:369 ../src/task-list.c:381
+#: ../src/task-list.c:373 ../src/task-list.c:384
 msgid "No tasks to delete"
 msgstr "Não há tarefas para excluir"
 
-#: ../src/task-list.c:374 ../src/task-list.c:386
-#, c-format
-msgid "Deleted %d task"
-msgid_plural "Deleted %d tasks"
-msgstr[0] "%d tarefa excluída"
-msgstr[1] "%d tarefas excluídas"
+#: ../src/task-list.c:377 ../src/task-list.c:388
+msgid "Tasks deleted"
+msgstr "Tarefas excluídas"
 
-#: ../src/task-list.c:533 ../src/sidebar.blp:137
+#: ../src/task-list.c:535 ../src/sidebar.blp:137
 msgid "All Tasks"
 msgstr "Todas as tarefas"
 
-#: ../src/task-list.c:537 ../src/sidebar.blp:153
+#: ../src/task-list.c:539 ../src/sidebar.blp:153
 msgid "Tasks for Today"
 msgstr "Tarefas de hoje"
 
@@ -247,7 +244,7 @@ msgstr "Cancelar"
 
 #: ../src/delete-list-dialog.blp:13 ../src/task.blp:174
 msgid "Delete"
-msgstr "Deletar"
+msgstr "Excluir"
 
 #: ../src/rename-list-dialog.blp:12
 msgid "Rename"
@@ -805,6 +802,12 @@ msgstr "Barra lateral"
 #: ../src/window.blp:47
 msgid "Content"
 msgstr "Conteúdo"
+
+#, c-format
+#~ msgid "Deleted %d task"
+#~ msgid_plural "Deleted %d tasks"
+#~ msgstr[0] "%d tarefa excluída"
+#~ msgstr[1] "%d tarefas excluídas"
 
 #~ msgid "Add Sub-Task"
 #~ msgstr "Adicionar nova sub-tarefa"
