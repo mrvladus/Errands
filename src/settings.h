@@ -41,6 +41,7 @@ gboolean errands_settings_get_show_cancelled(ErrandsSettings *self);
 gboolean errands_settings_get_background(ErrandsSettings *self);
 gboolean errands_settings_get_startup(ErrandsSettings *self);
 gboolean errands_settings_get_sync_enabled(ErrandsSettings *self);
+gboolean errands_settings_get_inherit_parent_color(ErrandsSettings *self);
 gint errands_settings_get_theme(ErrandsSettings *self);
 gint errands_settings_get_sort_by(ErrandsSettings *self);
 gint errands_settings_get_sort_order(ErrandsSettings *self);

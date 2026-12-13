@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: Zlib
 
 #include "task.h"
-#include "adwaita.h"
 #include "config.h"
 #include "sidebar.h"
 #include "state.h"
@@ -13,6 +12,7 @@
 #include "utils.h"
 #include "window.h"
 
+#include <adwaita.h>
 #include <gdk/gdk.h>
 #include <gio/gio.h>
 #include <glib-object.h>

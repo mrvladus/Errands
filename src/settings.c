@@ -27,6 +27,7 @@ struct _ErrandsSettings {
   gboolean background;
   gboolean startup;
   gboolean sync_enabled;
+  gboolean inherit_parent_color;
   gint theme;
   gint sort_by;
   gint sort_order;
@@ -51,6 +52,7 @@ enum {
   PROP_BACKGROUND,
   PROP_STARTUP,
   PROP_SYNC,
+  PROP_INHERIT_PARENT_COLOR,
 
   PROP_THEME,
   PROP_SORT_BY,
@@ -80,6 +82,7 @@ static void get_property(GObject *object, guint prop_id, GValue *value, GParamSp
   case PROP_BACKGROUND: g_value_set_boolean(value, self->background); break;
   case PROP_STARTUP: g_value_set_boolean(value, self->startup); break;
   case PROP_SYNC: g_value_set_boolean(value, self->sync_enabled); break;
+  case PROP_INHERIT_PARENT_COLOR: g_value_set_boolean(value, self->inherit_parent_color); break;
 
   case PROP_THEME: g_value_set_int(value, self->theme); break;
   case PROP_SORT_BY: g_value_set_int(value, self->sort_by); break;
@@ -137,6 +140,12 @@ static void set_property(GObject *object, guint prop_id, const GValue *value, GP
     gboolean new_value = g_value_get_boolean(value);
     if (self->sync_enabled == new_value) break;
     self->sync_enabled = new_value;
+    changed = TRUE;
+  } break;
+  case PROP_INHERIT_PARENT_COLOR: {
+    gboolean new_value = g_value_get_boolean(value);
+    if (self->inherit_parent_color == new_value) break;
+    self->inherit_parent_color = new_value;
     changed = TRUE;
   } break;
 
@@ -241,6 +250,8 @@ static void errands_settings_class_init(ErrandsSettingsClass *class) {
       g_param_spec_boolean("background", "Background", "Run in background", TRUE, G_PARAM_READWRITE);
   obj_properties[PROP_STARTUP] = g_param_spec_boolean("startup", "Startup", "Run on startup", TRUE, G_PARAM_READWRITE);
   obj_properties[PROP_SYNC] = g_param_spec_boolean("sync-enabled", "Sync", "Enable sync", FALSE, G_PARAM_READWRITE);
+  obj_properties[PROP_INHERIT_PARENT_COLOR] = g_param_spec_boolean("inherit-parent-color", "Inherit Parent Color",
+                                                                   "Subtasks inherit parent color", TRUE, G_PARAM_READWRITE);
 
   obj_properties[PROP_THEME] = g_param_spec_int("theme", "Theme", "Theme", 0, 4, 0, G_PARAM_READWRITE);
   obj_properties[PROP_SORT_BY] =
@@ -277,6 +288,7 @@ static void errands_settings_init(ErrandsSettings *self) {
   self->background = TRUE;
   self->startup = TRUE;
   self->sync_enabled = FALSE;
+  self->inherit_parent_color = TRUE;
   self->theme = 0;
   self->sort_by = 0;
   self->sort_order = 0;
@@ -310,6 +322,7 @@ static gboolean save_timeout_cb(gpointer user_data) {
   g_key_file_set_integer(file, "window", "theme", self->theme);
   g_key_file_set_integer(file, "window", "height", self->window_height);
   g_key_file_set_integer(file, "window", "width", self->window_width);
+  g_key_file_set_boolean(file, "task_list", "inherit_parent_color", self->inherit_parent_color);
   g_key_file_set_integer(file, "task_list", "sort_by", self->sort_by);
   g_key_file_set_integer(file, "task_list", "sort_order", self->sort_order);
   g_key_file_set_boolean(file, "task_list", "show_cancelled", self->show_cancelled);
@@ -349,6 +362,7 @@ static void load_user(ErrandsSettings *self) {
   self->background = g_key_file_get_boolean(file, "app", "background", NULL);
   self->startup = g_key_file_get_boolean(file, "app", "startup", NULL);
   self->sync_enabled = g_key_file_get_boolean(file, "sync", "enabled", NULL);
+  self->inherit_parent_color = g_key_file_get_boolean(file, "task_list", "inherit_parent_color", NULL);
 
   self->theme = g_key_file_get_integer(file, "window", "theme", NULL);
   self->sort_by = g_key_file_get_integer(file, "task_list", "sort_by", NULL);
@@ -404,6 +418,7 @@ gboolean errands_settings_get_show_cancelled(ErrandsSettings *self) { return sel
 gboolean errands_settings_get_background(ErrandsSettings *self) { return self->background; }
 gboolean errands_settings_get_startup(ErrandsSettings *self) { return self->startup; }
 gboolean errands_settings_get_sync_enabled(ErrandsSettings *self) { return self->sync_enabled; }
+gboolean errands_settings_get_inherit_parent_color(ErrandsSettings *self) { return self->inherit_parent_color; }
 
 gint errands_settings_get_theme(ErrandsSettings *self) { return self->theme; }
 gint errands_settings_get_sort_by(ErrandsSettings *self) { return self->sort_by; }

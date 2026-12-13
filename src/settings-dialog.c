@@ -1,16 +1,16 @@
 // Copyright (c) 2026 Vlad Krupinskii <vladkrupinskii@gmail.com>
 // SPDX-License-Identifier: Zlib
 
-#include "glib.h"
-#include "goa/goa-generated.h"
-#include "settings.h"
-#include "utils.h"
-#define GOA_API_IS_SUBJECT_TO_CHANGE
-#include <goa/goa.h>
-
-#include "config.h"
 #include "settings-dialog.h"
+#include "config.h"
+#include "settings.h"
 #include "state.h"
+#include "utils.h"
+
+#define GOA_API_IS_SUBJECT_TO_CHANGE
+#include <glib.h>
+#include <goa/goa-generated.h>
+#include <goa/goa.h>
 
 // static void on_startup_toggled_cb(ErrandsSettingsDialog *self);
 
@@ -21,9 +21,8 @@ struct _ErrandsSettingsDialog {
   GtkWidget *theme;
   GtkWidget *light;
   GtkWidget *dark;
-  // GtkWidget *notifications;
   GtkWidget *background;
-  // GtkWidget *startup;
+  GtkWidget *inherit_parent_color;
   GtkWidget *sync_enabled;
   GtkWidget *sync_interval;
   GtkWidget *sync_url;
@@ -44,6 +43,7 @@ static void errands_settings_dialog_class_init(ErrandsSettingsDialogClass *class
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(class), ErrandsSettingsDialog, theme);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(class), ErrandsSettingsDialog, light);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(class), ErrandsSettingsDialog, dark);
+  gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(class), ErrandsSettingsDialog, inherit_parent_color);
   // gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(class), ErrandsSettingsDialog, notifications);
   gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(class), ErrandsSettingsDialog, background);
   // gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(class), ErrandsSettingsDialog, startup);
@@ -66,6 +66,8 @@ static gboolean theme_transform_func(GBinding *binding, const GValue *from_value
 ErrandsSettingsDialog *errands_settings_dialog_new() {
   ErrandsSettingsDialog *dialog = g_object_ref_sink(g_object_new(ERRANDS_TYPE_SETTINGS_DIALOG, NULL));
 
+  g_object_bind_property(state.settings, "inherit-parent-color", dialog->inherit_parent_color, "active",
+                         G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
   g_object_bind_property(state.settings, "background", dialog->background, "active",
                          G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
   // g_object_bind_property(state.settings, "startup", dialog->startup, "active", G_BINDING_SYNC_CREATE);

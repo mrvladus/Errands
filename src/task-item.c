@@ -737,6 +737,7 @@ ErrandsTaskItem *errands_task_item_create_task(ErrandsTaskItem *parent, const ch
   errands_data_set_uid(ical, uid);
   errands_data_set_created(ical, icaltime_now());
   errands_data_set_parent(ical, errands_data_get_uid(parent->ical));
+  if (errands_settings_get_inherit_parent_color(state.settings)) errands_data_set_color(ical, parent->color);
   icalcomponent_add_component(parent->list->ical, ical);
   ErrandsTaskItem *task = errands_task_item_new(ical, parent->list, parent);
   g_list_store_append(parent->children_model, task);

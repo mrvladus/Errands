@@ -40,6 +40,14 @@ template $ErrandsSettingsDialog: Adw.PreferencesDialog {
     }
 
     Adw.PreferencesGroup {
+      title: _("Tasks");
+
+      Adw.SwitchRow inherit_parent_color {
+        title: _("Subtasks inherit parent color");
+      }
+    }
+
+    Adw.PreferencesGroup {
       title: _("Miscellaneous");
       // Adw.SwitchRow notifications {
       //   title: _("Show Notifications");
