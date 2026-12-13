@@ -85,7 +85,9 @@ template $ErrandsTask: Box {
         orientation: vertical;
         valign: center;
         spacing: 0;
-        tooltip-text: _("Open Properties");
+        tooltip-markup: _(
+          "<i>Left-Click</i>: Open Properties\n<i>Middle-Click</i>: Open Tags\n<i>Right-Click</i>: Open Notes"
+        );
 
         cursor: Gdk.Cursor {
           name: "pointer";
@@ -94,6 +96,16 @@ template $ErrandsTask: Box {
         GestureClick {
           button: 1;
           released => $on_click_released_cb(template);
+        }
+
+        GestureClick {
+          button: 2;
+          released => $on_middle_click_released_cb(template);
+        }
+
+        GestureClick {
+          button: 3;
+          released => $on_right_click_released_cb(template);
         }
 
         Label title {
