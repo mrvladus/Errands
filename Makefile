@@ -359,8 +359,16 @@ sloc:
 
 # --- GIT --- #
 
+.PHONY: format
+format:
+	@echo "Formatting .c and .h"
+	@find $(SRC_DIR) -type f \( -name '*.c' -o -name '*.h' \) -exec clang-format -i {} +
+	@echo "Formatting .blp"
+	@blueprint-compiler format $(shell ls -1 $(SRC_DIR)/*.blp)
+
 .PHONY: git-commit
 git-commit:
+	$(MAKE) format
 	@bash -c '\
 	set -e; \
 	echo "Modifications:"; \
