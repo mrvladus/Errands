@@ -60,6 +60,19 @@
     <display_length compare="ge">360</display_length>
   </requires>
   <releases>
+    <release version="51.4" date="2026-12-13">
+        <description translate="no">
+            <ul>
+                <li>Move task lists in the sidebar with right-click menu.</li>
+                <li
+                    >Added setting for subtasks to inherit their parent color. Default is off.</li>
+            </ul>
+            <p>Added / Updated translations:</p>
+            <ul>
+            </ul>
+            <p>Thanks to everyone on Damned Lies!</p>
+        </description>
+    </release>
     <release version="51.3.1" date="2026-12-12">
         <description translate="no">
             <ul>
