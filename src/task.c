@@ -40,7 +40,9 @@ static void on_textview_clicked_cb(ErrandsTask *self);
 static void on_title_edit_cb(GtkEditableLabel *label, GParamSpec *pspec, gpointer user_data);
 static void on_drop_motion_ctrl_enter_cb(ErrandsTask *self);
 static void on_progressbar_fraction_changed_cb(ErrandsTask *self);
-static void on_click_released_cb(ErrandsTask *self, gint n_press);
+static void on_click_released_cb(ErrandsTask *self, gint n_press, gdouble x, gdouble y, GtkGestureClick *gesture);
+static void on_middle_click_released_cb(ErrandsTask *self, gint n_press, gdouble x, gdouble y, GtkGestureClick *gesture);
+static void on_right_click_released_cb(ErrandsTask *self, gint n_press, gdouble x, gdouble y, GtkGestureClick *gesture);
 
 static GdkContentProvider *on_drag_prepare_cb(GtkDragSource *source, double x, double y, ErrandsTask *self);
 static void on_drag_begin_cb(GtkDragSource *source, GdkDrag *drag, ErrandsTask *self);
@@ -249,6 +251,8 @@ static void errands_task_class_init(ErrandsTaskClass *klass) {
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_title_edit_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_progressbar_fraction_changed_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_click_released_cb);
+  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_middle_click_released_cb);
+  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_right_click_released_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_drop_motion_ctrl_enter_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_drag_prepare_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_drag_begin_cb);
@@ -480,9 +484,19 @@ static void on_progressbar_fraction_changed_cb(ErrandsTask *self) {
   gtk_widget_set_visible(self->progress_bar, curr > 0.0);
 }
 
-static void on_click_released_cb(ErrandsTask *self, gint n_press) {
+static void on_click_released_cb(ErrandsTask *self, gint n_press, gdouble x, gdouble y, GtkGestureClick *gesture) {
   if (n_press != 1) return;
   errands_task_properties_show_properties(state.main_window->task_list->properties, self->item);
+}
+
+static void on_middle_click_released_cb(ErrandsTask *self, gint n_press, gdouble x, gdouble y, GtkGestureClick *gesture) {
+  if (n_press != 1) return;
+  errands_task_properties_show_tags(state.main_window->task_list->properties, self->item);
+}
+
+static void on_right_click_released_cb(ErrandsTask *self, gint n_press, gdouble x, gdouble y, GtkGestureClick *gesture) {
+  if (n_press != 1) return;
+  errands_task_properties_show_notes(state.main_window->task_list->properties, self->item);
 }
 
 // --- DND CALLBACKS --- //
