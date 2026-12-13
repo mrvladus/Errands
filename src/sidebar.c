@@ -25,14 +25,15 @@
 #include <gtk/gtk.h>
 #include <libical/ical.h>
 
-static gint sort_func(gconstpointer a, gconstpointer b, gpointer data);
-
 static void on_import_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
+static void on_move_up_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
+static void on_move_down_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
 static void on_sync_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
 static void on_switch_list_prev_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
 static void on_switch_list_next_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
 
 static void on_sidebar_activated_cb(AdwSidebar *self, guint index, gpointer user_data);
+static void on_menu_show_cb(ErrandsSidebar *self, AdwSidebarItem *item, AdwSidebar *sidebar);
 static gboolean on_drop_cb(AdwSidebar *self, guint index, const GValue *value, GdkDragAction preferred_action,
                            gpointer user_data);
 static gboolean on_file_drop_cb(AdwSidebar *self, const GValue *value, double x, double y, GtkDropTarget *target);
@@ -69,6 +70,7 @@ static void errands_sidebar_class_init(ErrandsSidebarClass *klass) {
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_entry_activated_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_create_btn_clicked_cb);
   gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_file_drop_cb);
+  gtk_widget_class_bind_template_callback(GTK_WIDGET_CLASS(klass), on_menu_show_cb);
 }
 
 static gboolean counter_binding_transform_func(GBinding *binding, const GValue *from_value, GValue *to_value,
@@ -104,13 +106,15 @@ static void errands_sidebar_init(ErrandsSidebar *sidebar) {
   self = sidebar;
   gtk_widget_init_template(GTK_WIDGET(self));
 
-  GSimpleActionGroup *ag = errands_add_action_group(self, "sidebar");
-  errands_add_action(ag, "import", on_import_action_cb, self, NULL);
-  errands_add_action(ag, "switch-list-prev", on_switch_list_prev_action_cb, self, NULL);
-  errands_add_action(ag, "switch-list-next", on_switch_list_next_action_cb, self, NULL);
-  errands_add_action(ag, "preferences", errands_settings_dialog_show, self, NULL);
-  errands_add_action(ag, "about", errands_about_dialog_show, self, NULL);
-  GSimpleAction *sync_action = errands_add_action(ag, "sync", on_sync_action_cb, NULL, NULL);
+  self->ag = errands_add_action_group(self, "sidebar");
+  errands_add_action(self->ag, "import", on_import_action_cb, self, NULL);
+  errands_add_action(self->ag, "switch-list-prev", on_switch_list_prev_action_cb, self, NULL);
+  errands_add_action(self->ag, "switch-list-next", on_switch_list_next_action_cb, self, NULL);
+  errands_add_action(self->ag, "preferences", errands_settings_dialog_show, self, NULL);
+  errands_add_action(self->ag, "about", errands_about_dialog_show, self, NULL);
+  errands_add_action(self->ag, "move-up", on_move_up_action_cb, self, NULL);
+  errands_add_action(self->ag, "move-down", on_move_down_action_cb, self, NULL);
+  GSimpleAction *sync_action = errands_add_action(self->ag, "sync", on_sync_action_cb, NULL, NULL);
   g_object_bind_property(state.settings, "sync-enabled", sync_action, "enabled", G_BINDING_SYNC_CREATE);
 
   GType dnd_types[] = {ERRANDS_TYPE_TASK_ITEM};
@@ -121,21 +125,10 @@ static void errands_sidebar_init(ErrandsSidebar *sidebar) {
   adw_sidebar_section_bind_model(self->task_lists_section, G_LIST_MODEL(task_lists_model),
                                  (AdwSidebarSectionCreateItemFunc)create_sidebar_task_list_item_create_func, NULL, NULL);
 
-  g_list_store_sort(task_lists_model, sort_func, NULL);
   errands_sidebar_update_filter_rows();
 }
 
 ErrandsSidebar *errands_sidebar_new() { return g_object_new(ERRANDS_TYPE_SIDEBAR, NULL); }
-
-// ---------- PRIVATE ---------- //
-
-static gint sort_func(gconstpointer a, gconstpointer b, gpointer data) {
-  ErrandsTaskListItem *item_a = (ErrandsTaskListItem *)a;
-  ErrandsTaskListItem *item_b = (ErrandsTaskListItem *)b;
-  g_autofree gchar *folded1 = g_utf8_casefold(item_a->title, -1);
-  g_autofree gchar *folded2 = g_utf8_casefold(item_b->title, -1);
-  return g_utf8_collate(folded1, folded2);
-}
 
 // ---------- PUBLIC ---------- //
 
@@ -211,9 +204,9 @@ void errands_sidebar_task_list_update_counter(const char *uid) {
 void errands_sidebar_delete_list(const char *uid) {
   if (!self) return;
   g_message("Sidebar: Deleting list %s", uid);
-  ErrandsTaskListItem *list = errands_sidebar_find_list(uid);
-  errands_task_list_item_delete(list);
+  errands_task_list_item_delete(errands_sidebar_find_list(uid));
   errands_sidebar_update_filter_rows();
+  errands_data_sort_task_lists();
 }
 
 // --- ACTIONS --- //
@@ -230,7 +223,7 @@ static void on_import_action_finish_cb(GObject *obj, GAsyncResult *res) {
   if (!path) return;
   g_autoptr(ErrandsTaskListItem) item = errands_task_list_item_load_from_ics(path);
   if (!item) return;
-  g_list_store_insert_sorted(task_lists_model, item, sort_func, NULL);
+  errands_data_sort_task_lists();
   errands_task_list_item_save(item);
   errands_sidebar_update_filter_rows();
   errands_settings_set_last_list_uid(state.settings, item->uid);
@@ -243,6 +236,26 @@ static void on_import_action_cb(GSimpleAction *action, GVariant *param, ErrandsS
   gtk_file_filter_add_pattern(filter, "*.ics");
   gtk_file_dialog_set_default_filter(dialog, filter);
   gtk_file_dialog_open(dialog, GTK_WINDOW(state.main_window), NULL, (GAsyncReadyCallback)on_import_action_finish_cb, self);
+}
+
+static void on_move_up_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self) {
+  g_autoptr(ErrandsTaskListItem) top = g_list_model_get_item(G_LIST_MODEL(task_lists_model), self->move_item_idx - 1);
+  errands_data_set_position(top->ical, errands_data_get_position(top->ical) + 1);
+  g_autoptr(ErrandsTaskListItem) bottom = g_list_model_get_item(G_LIST_MODEL(task_lists_model), self->move_item_idx);
+  errands_data_set_position(bottom->ical, errands_data_get_position(bottom->ical) - 1);
+  errands_data_sort_task_lists();
+  errands_task_list_item_save(top);
+  errands_task_list_item_save(bottom);
+}
+
+static void on_move_down_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self) {
+  g_autoptr(ErrandsTaskListItem) top = g_list_model_get_item(G_LIST_MODEL(task_lists_model), self->move_item_idx);
+  errands_data_set_position(top->ical, errands_data_get_position(top->ical) + 1);
+  g_autoptr(ErrandsTaskListItem) bottom = g_list_model_get_item(G_LIST_MODEL(task_lists_model), self->move_item_idx + 1);
+  errands_data_set_position(bottom->ical, errands_data_get_position(bottom->ical) - 1);
+  errands_data_sort_task_lists();
+  errands_task_list_item_save(top);
+  errands_task_list_item_save(bottom);
 }
 
 static void on_sync_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self) { errands_sync(); }
@@ -285,6 +298,16 @@ static void on_sidebar_activated_cb(AdwSidebar *self, guint index, gpointer user
   if (collapsed) adw_sidebar_set_selected(self, GTK_INVALID_LIST_POSITION);
 }
 
+// Enable / Disable actions based on item position
+static void on_menu_show_cb(ErrandsSidebar *self, AdwSidebarItem *item, AdwSidebar *sidebar) {
+  if (!ADW_IS_SIDEBAR_ITEM(item)) return;
+  self->move_item_idx = adw_sidebar_item_get_index(item) - 2;
+  GSimpleAction *up_action = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(self->ag), "move-up"));
+  g_simple_action_set_enabled(up_action, self->move_item_idx > 0);
+  GSimpleAction *down_action = G_SIMPLE_ACTION(g_action_map_lookup_action(G_ACTION_MAP(self->ag), "move-down"));
+  g_simple_action_set_enabled(down_action, self->move_item_idx < g_list_model_get_n_items(G_LIST_MODEL(task_lists_model)) - 1);
+}
+
 static void on_entry_changed_cb(ErrandsSidebar *self, GtkEntry *entry) {
   const char *text = gtk_editable_get_text(GTK_EDITABLE(entry));
   gtk_widget_set_sensitive(self->create_btn, !g_str_equal("", text));
@@ -297,7 +320,7 @@ static void on_entry_activated_cb(ErrandsSidebar *self, GtkEntry *entry) {
   g_autofree gchar *uid = g_uuid_string_random();
   g_autoptr(ErrandsTaskListItem) item = errands_task_list_item_create(uid, text, NULL, false, false);
   g_message("New List Dialog: Create new list: '%s'", item->uid);
-  g_list_store_insert_sorted(task_lists_model, item, sort_func, NULL);
+  errands_data_sort_task_lists();
   errands_task_list_item_save(item);
   errands_sidebar_update_filter_rows();
   errands_settings_set_last_list_uid(state.settings, item->uid);

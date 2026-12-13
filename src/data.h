@@ -15,6 +15,8 @@ extern gchar *user_dir, *calendars_dir;
 void errands_data_init(void);
 // Cleanup user data
 void errands_data_cleanup(void);
+// Sort task lists model
+void errands_data_sort_task_lists(void);
 
 bool errands_data_get_cancelled(icalcomponent *ical);
 bool errands_data_get_deleted(icalcomponent *ical);
@@ -22,6 +24,7 @@ bool errands_data_get_notified(icalcomponent *ical);
 bool errands_data_get_synced(icalcomponent *ical);
 int errands_data_get_percent(icalcomponent *ical);
 int errands_data_get_priority(icalcomponent *ical);
+int errands_data_get_position(icalcomponent *ical);
 const char *errands_data_get_color(icalcomponent *ical);
 const char *errands_data_get_list_name(icalcomponent *ical);
 const char *errands_data_get_list_description(icalcomponent *ical);
@@ -45,6 +48,8 @@ void errands_data_set_notified(icalcomponent *ical, bool value);
 void errands_data_set_synced(icalcomponent *ical, bool value);
 void errands_data_set_percent(icalcomponent *ical, int value);
 void errands_data_set_priority(icalcomponent *ical, int value);
+// Pass `-1` for unsetting position.
+void errands_data_set_position(icalcomponent *ical, int value);
 void errands_data_set_color(icalcomponent *ical, const char *value);
 void errands_data_set_list_name(icalcomponent *ical, const char *value);
 void errands_data_set_list_description(icalcomponent *ical, const char *value);

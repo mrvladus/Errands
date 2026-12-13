@@ -328,6 +328,7 @@ static gboolean remote_event_idle_cb(gpointer user_data) {
     g_list_store_append(task_lists_model, item);
     errands_task_list_item_save(item);
     errands_sidebar_update_filter_rows();
+    errands_data_sort_task_lists();
     errands_window_add_toast(tmp_str_printf(_("Added remote task list: %s"), name), 5);
   } break;
 
@@ -359,6 +360,7 @@ static gboolean remote_event_idle_cb(gpointer user_data) {
       break;
     }
     errands_task_list_item_delete(list);
+    errands_data_sort_task_lists();
   } break;
 
   case TASK_ADDED: {

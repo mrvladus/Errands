@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "gio/gio.h"
 #include "glib.h"
 #include "task-list-item.h"
 
@@ -13,6 +14,9 @@ G_DECLARE_FINAL_TYPE(ErrandsSidebar, errands_sidebar, ERRANDS, SIDEBAR, AdwBin)
 
 struct _ErrandsSidebar {
   AdwBin parent_instance;
+
+  gint move_item_idx; // Index of the task list to change position
+
   GtkWidget *popover;
   GtkWidget *entry;
   GtkWidget *create_btn;
@@ -21,6 +25,7 @@ struct _ErrandsSidebar {
   GtkWidget *sidebar;
   GtkRevealer *sync_indicator;
   AdwSidebarSection *task_lists_section;
+  GSimpleActionGroup *ag;
 };
 
 ErrandsSidebar *errands_sidebar_new(void);

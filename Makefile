@@ -10,6 +10,7 @@
 #    nextcloud-setup    Start a Nextcloud test container
 #    radicale-setup     Setup Radicale test container
 #    sloc               Count lines of code in src/
+#    format             Run formatters
 #    git-commit         Interactive staged-commit helper
 #    git-tag            Create new release tag
 
@@ -25,7 +26,7 @@
 # --- Project info --- #
 
 NAME    = errands
-VERSION = 51.3.1
+VERSION = 51.4
 CC 		= gcc
 
 # --- Project directories --- #

@@ -153,33 +153,21 @@ static void migrate_from_46() {
   g_message("User Data: Migrated successfully");
 }
 
-static icalproperty *get_x_prop(icalcomponent *ical, const char *xprop, const char *default_val) {
-  icalproperty *property = icalcomponent_get_first_property(ical, ICAL_X_PROPERTY);
-  while (property) {
-    const char *name = icalproperty_get_x_name(property);
-    if (name && g_str_equal(name, xprop)) return property;
-    property = icalcomponent_get_next_property(ical, ICAL_X_PROPERTY);
-  }
-  if (!default_val) return NULL;
-  property = icalproperty_new_x(default_val);
-  icalproperty_set_x_name(property, xprop);
-  icalcomponent_add_property(ical, property);
-  return property;
-}
+static gint task_lists_sort_func(gconstpointer a, gconstpointer b, gpointer data) {
+  ErrandsTaskListItem *item_a = (ErrandsTaskListItem *)a;
+  ErrandsTaskListItem *item_b = (ErrandsTaskListItem *)b;
+  int pos_a = errands_data_get_position(item_a->ical);
+  int pos_b = errands_data_get_position(item_b->ical);
 
-static const char *get_x_prop_value(icalcomponent *ical, const char *xprop, const char *default_val) {
-  icalproperty *property = get_x_prop(ical, xprop, default_val);
-  if (!property) return NULL;
-  return icalproperty_get_x(property);
-}
+  if (pos_a > 0 && pos_b <= 0) return -1;
+  if (pos_a <= 0 && pos_b > 0) return 1;
 
-static void set_x_prop_value(icalcomponent *ical, const char *xprop, const char *val) {
-  icalproperty *property = get_x_prop(ical, xprop, val);
-  if (!val) {
-    if (property) icalcomponent_remove_property(ical, property);
-    return;
-  }
-  if (property) icalproperty_set_x(property, val);
+  if (pos_a > 0 && pos_b > 0 && pos_a != pos_b) return (pos_a > pos_b) - (pos_a < pos_b);
+
+  g_autofree gchar *folded1 = g_utf8_casefold(item_a->title, -1);
+  g_autofree gchar *folded2 = g_utf8_casefold(item_b->title, -1);
+
+  return g_utf8_collate(folded1, folded2);
 }
 
 // ---------- PUBLIC FUNCTIONS ---------- //
@@ -216,6 +204,7 @@ void errands_data_init() {
     g_message("User Data: Loaded calendar: %s", item->uid);
     n++;
   }
+  errands_data_sort_task_lists();
   g_message("User Data: Loaded %d task-lists in %f sec.", n, TIMER_ELAPSED_MS);
 }
 
@@ -227,7 +216,48 @@ void errands_data_cleanup(void) {
   g_object_unref(task_lists_model);
 }
 
+void errands_data_sort_task_lists(void) {
+  g_list_store_sort(task_lists_model, task_lists_sort_func, NULL);
+  guint n_items = g_list_model_get_n_items(G_LIST_MODEL(task_lists_model));
+  for (guint i = 0; i < n_items; i++) {
+    g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(G_LIST_MODEL(task_lists_model), i);
+    int position = i + 1;
+    if (errands_data_get_position(item->ical) == position) continue;
+    errands_data_set_position(item->ical, position);
+    errands_task_list_item_save_now(item);
+  }
+}
+
 // ---------- PROPERTIES ---------- //
+
+static icalproperty *get_x_prop(icalcomponent *ical, const char *xprop, const char *default_val) {
+  icalproperty *property = icalcomponent_get_first_property(ical, ICAL_X_PROPERTY);
+  while (property) {
+    const char *name = icalproperty_get_x_name(property);
+    if (name && g_str_equal(name, xprop)) return property;
+    property = icalcomponent_get_next_property(ical, ICAL_X_PROPERTY);
+  }
+  if (!default_val) return NULL;
+  property = icalproperty_new_x(default_val);
+  icalproperty_set_x_name(property, xprop);
+  icalcomponent_add_property(ical, property);
+  return property;
+}
+
+static const char *get_x_prop_value(icalcomponent *ical, const char *xprop, const char *default_val) {
+  icalproperty *property = get_x_prop(ical, xprop, default_val);
+  if (!property) return NULL;
+  return icalproperty_get_x(property);
+}
+
+static void set_x_prop_value(icalcomponent *ical, const char *xprop, const char *val) {
+  icalproperty *property = get_x_prop(ical, xprop, val);
+  if (!val) {
+    if (property) icalcomponent_remove_property(ical, property);
+    return;
+  }
+  if (property) icalproperty_set_x(property, val);
+}
 
 // --- BOOL --- //
 
@@ -304,6 +334,11 @@ int errands_data_get_priority(icalcomponent *ical) {
   return property ? icalproperty_get_priority(property) : 0;
 }
 
+int errands_data_get_position(icalcomponent *ical) {
+  const char *val = get_x_prop_value(ical, "X-ERRANDS-POSITION", "0");
+  return atoi(val);
+}
+
 void errands_data_set_percent(icalcomponent *ical, int value) {
   // PERCENT-COMPLETE may occur only once. Drop every copy instead of updating the first: a task that arrived
   // with two kept the stale one (e.g. 100 next to 0 after reopening a repeating task).
@@ -325,6 +360,10 @@ void errands_data_set_priority(icalcomponent *ical, int value) {
 
   errands_data_set_synced(ical, false);
   errands_data_set_changed(ical, icaltime_now());
+}
+
+void errands_data_set_position(icalcomponent *ical, int value) {
+  set_x_prop_value(ical, "X-ERRANDS-POSITION", tmp_str_printf("%d", value));
 }
 
 // --- STRING --- //

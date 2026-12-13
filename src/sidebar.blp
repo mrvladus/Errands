@@ -130,6 +130,7 @@ template $ErrandsSidebar: Adw.Bin {
 
         Adw.Sidebar sidebar {
           activated => $on_sidebar_activated_cb();
+          setup-menu => $on_menu_show_cb(template);
 
           Adw.SidebarSection {
             Adw.SidebarItem {
@@ -167,6 +168,18 @@ template $ErrandsSidebar: Adw.Bin {
 
           Adw.SidebarSection task_lists_section {
             title: _("Task Lists");
+
+            menu-model: menu {
+              item {
+                label: _("Move Up");
+                action: "sidebar.move-up";
+              }
+
+              item {
+                label: _("Move Down");
+                action: "sidebar.move-down";
+              }
+            };
           }
         }
 
