@@ -182,11 +182,11 @@ static inline bool pushed_objs_is_stored(const char *uid) { return pushed_objs &
 static inline ErrandsTaskListItem *find_local_task_list(const char *uid) {
   g_assert_nonnull(uid);
 
-  GListModel *model = G_LIST_MODEL(task_lists_model);
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(model, i);
-    if (g_str_equal(item->uid, uid)) return item;
-  }
+  // GListModel *model = G_LIST_MODEL(task_lists_model);
+  // for_range(i, 0, g_list_model_get_n_items(model)) {
+  //   g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(model, i);
+  //   if (g_str_equal(item->uid, uid)) return item;
+  // }
   return NULL;
 }
 
@@ -324,11 +324,11 @@ static gboolean remote_event_idle_cb(gpointer user_data) {
     g_message("Sync: Remote list added: %s", data->uid);
     const char *name = caldav_calendar_get_name(data->calendar);
     const char *color = caldav_calendar_get_color(data->calendar);
-    g_autoptr(ErrandsTaskListItem) item = errands_task_list_item_create(data->uid, name, color, false, true);
-    g_list_store_append(task_lists_model, item);
+    g_autoptr(ErrandsTaskListItem) item = errands_task_list_item_create(NULL, data->uid, name, color, false, true);
+    // g_list_store_append(task_lists_model, item);
     errands_task_list_item_save(item);
     errands_sidebar_update_filter_rows();
-    errands_data_sort_task_lists();
+    // errands_data_sort_task_lists();
     errands_window_add_toast(tmp_str_printf(_("Added remote task list: %s"), name), 5);
   } break;
 
@@ -360,7 +360,7 @@ static gboolean remote_event_idle_cb(gpointer user_data) {
       break;
     }
     errands_task_list_item_delete(list);
-    errands_data_sort_task_lists();
+    // errands_data_sort_task_lists();
   } break;
 
   case TASK_ADDED: {
@@ -511,15 +511,15 @@ static void cancel_queued_push(const char *uid, enum PushObjOP op) {
 }
 
 static void schedule_rrule_checks(void) {
-  GListModel *lists = G_LIST_MODEL(task_lists_model);
-  for_range(i, 0, g_list_model_get_n_items(lists)) {
-    g_autoptr(ErrandsTaskListItem) list = g_list_model_get_item(lists, i);
-    GListModel *tasks = G_LIST_MODEL(list->tasks);
-    for_range(j, 0, g_list_model_get_n_items(tasks)) {
-      g_autoptr(ErrandsTaskItem) task = g_list_model_get_item(tasks, j);
-      errands_task_item_schedule_rrule_check(task);
-    }
-  }
+  // GListModel *lists = G_LIST_MODEL(task_lists_model);
+  // for_range(i, 0, g_list_model_get_n_items(lists)) {
+  //   g_autoptr(ErrandsTaskListItem) list = g_list_model_get_item(lists, i);
+  //   GListModel *tasks = G_LIST_MODEL(list->tasks);
+  //   for_range(j, 0, g_list_model_get_n_items(tasks)) {
+  //     g_autoptr(ErrandsTaskItem) task = g_list_model_get_item(tasks, j);
+  //     errands_task_item_schedule_rrule_check(task);
+  //   }
+  // }
 }
 
 // Runs once, after the first sync has pulled the server's state (or failed: then local data is all there is)

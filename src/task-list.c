@@ -35,6 +35,7 @@ static void on_task_list_search_cb(ErrandsTaskList *self, GtkSearchEntry *entry)
 static void on_listview_activate_cb(GtkListView *list_view, guint position);
 static void on_show_properties_toggled_cb(ErrandsTaskList *self);
 static void on_filters_changed_cb(GObject *object, GParamSpec *pspec, ErrandsTaskList *self);
+static void on_task_lists_changed_cb(GListModel *lists, guint position, guint removed, guint added, ErrandsTaskList *self);
 
 static void on_focus_entry_action_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
 static void on_action_add_task_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
@@ -54,17 +55,6 @@ static gboolean tree_filter_func(GtkTreeListRow *row, ErrandsTaskList *self);
 static int sort_func(ErrandsTaskItem *a, ErrandsTaskItem *b, ErrandsTaskList *self);
 
 // ---------- WIDGET TEMPLATE ---------- //
-
-// Mirror task_lists_model into toplevel_tasks_models, which feeds the "All" and "Today" pages
-static void on_task_lists_changed_cb(GListModel *lists, guint position, guint removed, guint added, ErrandsTaskList *self) {
-  g_autoptr(GPtrArray) tasks = g_ptr_array_new_with_free_func(g_object_unref);
-  for (guint i = position; i < position + added; i++) {
-    ErrandsTaskListItem *item = g_list_model_get_item(lists, i);
-    g_ptr_array_add(tasks, g_object_ref(item->tasks));
-    g_object_unref(item);
-  }
-  g_list_store_splice(self->toplevel_tasks_models, position, removed, tasks->pdata, tasks->len);
-}
 
 G_DEFINE_TYPE(ErrandsTaskList, errands_task_list, ADW_TYPE_BREAKPOINT_BIN)
 
@@ -143,15 +133,15 @@ static void errands_task_list_init(ErrandsTaskList *self) {
   errands_add_stateful_action(ag, "sort-by", G_VARIANT_TYPE_STRING, g_variant_new_string(sort_by_str), on_action_sort_by_cb,
                               self);
 
-  g_signal_connect(state.settings, "notify::show-completed", G_CALLBACK(on_filters_changed_cb), self);
-  g_signal_connect(state.settings, "notify::show-cancelled", G_CALLBACK(on_filters_changed_cb), self);
+  g_signal_connect_object(state.settings, "notify::show-completed", G_CALLBACK(on_filters_changed_cb), self, 0);
+  g_signal_connect_object(state.settings, "notify::show-cancelled", G_CALLBACK(on_filters_changed_cb), self, 0);
 
   gtk_search_bar_connect_entry(GTK_SEARCH_BAR(self->search_bar), GTK_EDITABLE(self->search_entry));
 
   self->toplevel_tasks_models = g_list_store_new(G_TYPE_LIST_MODEL);
-  on_task_lists_changed_cb(G_LIST_MODEL(task_lists_model), 0, 0, g_list_model_get_n_items(G_LIST_MODEL(task_lists_model)), self);
+  // on_task_lists_changed_cb(G_LIST_MODEL(projects_model), 0, 0, g_list_model_get_n_items(G_LIST_MODEL(projects_model)), self);
   // Lists added later (by sync or by the user) must show up in "All" and "Today" too
-  g_signal_connect_object(task_lists_model, "items-changed", G_CALLBACK(on_task_lists_changed_cb), self, 0);
+  // g_signal_connect_object(projects_model, "items-changed", G_CALLBACK(on_task_lists_changed_cb), self, 0);
   self->all_tasks_model = gtk_flatten_list_model_new(G_LIST_MODEL(self->toplevel_tasks_models));
   self->today_filter = GTK_FILTER(gtk_custom_filter_new((GtkCustomFilterFunc)today_filter_func, self, NULL));
   self->today_model = gtk_filter_list_model_new(G_LIST_MODEL(self->all_tasks_model), g_object_ref(self->today_filter));
@@ -166,10 +156,7 @@ static void errands_task_list_init(ErrandsTaskList *self) {
                           GTK_SELECTION_MODEL(gtk_no_selection_new(G_LIST_MODEL(self->tree_filter_model))));
 }
 
-ErrandsTaskList *errands_task_list_new() {
-  ErrandsTaskList *self = g_object_new(ERRANDS_TYPE_TASK_LIST, NULL);
-  return self;
-}
+ErrandsTaskList *errands_task_list_new() { return g_object_new(ERRANDS_TYPE_TASK_LIST, NULL); }
 
 // ---------- PRIVATE FUNCTIONS ---------- //
 
@@ -322,7 +309,7 @@ static void on_action_add_task_cb(GSimpleAction *action, GVariant *param, Errand
   // Reset text
   g_object_set(self->buffer, "text", "", NULL);
   // Update UI
-  errands_sidebar_task_list_update_counter(list_uid);
+  errands_task_list_item_update_count(self->item);
   errands_sidebar_update_filter_rows();
   g_message("Task List: Add task '%s' to task list '%s'", errands_task_item_get_uid(task), list_uid);
   errands_task_list_update(self);
@@ -642,6 +629,16 @@ void errands_task_list_filter(ErrandsTaskList *self, GtkFilterChange change) {
 }
 
 // ---------- CALLBACKS ---------- //
+
+// Mirror task_lists_model into toplevel_tasks_models, which feeds the "All" and "Today" pages
+static void on_task_lists_changed_cb(GListModel *lists, guint position, guint removed, guint added, ErrandsTaskList *self) {
+  g_autoptr(GPtrArray) tasks = g_ptr_array_new_with_free_func(g_object_unref);
+  for (guint i = position; i < position + added; i++) {
+    g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(lists, i);
+    g_ptr_array_add(tasks, g_object_ref(item->tasks));
+  }
+  g_list_store_splice(self->toplevel_tasks_models, position, removed, tasks->pdata, tasks->len);
+}
 
 static void on_buffer_changed_cb(ErrandsTaskList *self, GtkTextBuffer *buffer) {
   const char *text = NULL;

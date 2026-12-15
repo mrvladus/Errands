@@ -3,6 +3,7 @@
 
 #include "task-list-item.h"
 #include "data.h"
+#include "project.h"
 #include "settings.h"
 #include "state.h"
 #include "sync.h"
@@ -103,8 +104,8 @@ static void errands_task_list_item_init(ErrandsTaskListItem *self) {}
 static gboolean save_timeout_cb(gpointer user_data) {
   ErrandsTaskListItem *self = ERRANDS_TASK_LIST_ITEM(user_data);
   self->save_timeout_id = 0;
-  const char *path = tmp_str_printf("%s/%s.ics", calendars_dir, self->uid);
-  g_autofree gchar *ical_str = icalcomponent_as_ical_string(self->ical);
+  const char *path = tmp_str_printf("%s/%s.ics", ERRANDS_PROJECT(self->project)->path, self->uid);
+  g_autofree gchar *ical_str = icalcomponent_as_ical_string_r(self->ical);
   if (!ical_str || !g_file_set_contents(path, ical_str, -1, NULL)) {
     g_message("Task List Item: Failed to save list '%s'", path);
     return G_SOURCE_REMOVE;
@@ -115,12 +116,13 @@ static gboolean save_timeout_cb(gpointer user_data) {
 
 // ---------- PUBLIC ---------- //
 
-ErrandsTaskListItem *errands_task_list_item_new(icalcomponent *ical) {
+ErrandsTaskListItem *errands_task_list_item_new(gpointer project, icalcomponent *ical) {
   g_assert_nonnull(ical);
 
   icalcomponent_strip_errors(ical);
 
   ErrandsTaskListItem *self = g_object_new(ERRANDS_TYPE_TASK_LIST_ITEM, NULL);
+  self->project = project;
   self->ical = ical;
   self->uid = g_strdup(errands_data_get_uid(self->ical));
   self->title = g_strdup(errands_data_get_list_name(self->ical));
@@ -157,8 +159,8 @@ ErrandsTaskListItem *errands_task_list_item_new(icalcomponent *ical) {
   return self;
 }
 
-ErrandsTaskListItem *errands_task_list_item_create(const char *uid, const char *name, const char *color, bool deleted,
-                                                   bool synced) {
+ErrandsTaskListItem *errands_task_list_item_create(gpointer project, const char *uid, const char *name, const char *color,
+                                                   bool deleted, bool synced) {
   icalcomponent *ical = icalcomponent_new_vcalendar();
   g_autofree gchar *gen_uid = g_uuid_string_random();
   errands_data_set_uid(ical, uid ? uid : gen_uid);
@@ -167,10 +169,10 @@ ErrandsTaskListItem *errands_task_list_item_create(const char *uid, const char *
   errands_data_set_deleted(ical, deleted);
   errands_data_set_synced(ical, synced);
 
-  return errands_task_list_item_new(ical);
+  return errands_task_list_item_new(project, ical);
 }
 
-ErrandsTaskListItem *errands_task_list_item_load_from_ics(const char *path) {
+ErrandsTaskListItem *errands_task_list_item_load_from_ics(gpointer project, const char *path) {
   g_assert_nonnull(path);
 
   if (!g_str_has_suffix(path, ".ics")) {
@@ -182,14 +184,14 @@ ErrandsTaskListItem *errands_task_list_item_load_from_ics(const char *path) {
   char *dot = strrchr(uid, '.');
   if (dot) *dot = '\0';
   // Check if uid exists
-  GListModel *model = G_LIST_MODEL(task_lists_model);
-  for_range(i, 0, g_list_model_get_n_items(model)) {
-    g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(model, i);
-    if (g_str_equal(item->uid, uid)) {
-      g_warning("List already exists");
-      return NULL;
-    }
-  }
+  // GListModel *model = G_LIST_MODEL(ERRANDS_PROJECT(self->project)->model);
+  // for_range(i, 0, g_list_model_get_n_items(model)) {
+  //   g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(model, i);
+  //   if (g_str_equal(item->uid, uid)) {
+  //     g_warning("List already exists");
+  //     return NULL;
+  //   }
+  // }
 
   g_autofree gchar *contents = NULL;
   gsize length = 0;
@@ -211,7 +213,7 @@ ErrandsTaskListItem *errands_task_list_item_load_from_ics(const char *path) {
   if (!name) errands_data_set_list_name(ical, "Untitled");
   const char *color = errands_data_get_color(ical);
   if (!color) errands_data_set_color(ical, generate_hex_as_str());
-  ErrandsTaskListItem *list = errands_task_list_item_new(ical);
+  ErrandsTaskListItem *list = errands_task_list_item_new(project, ical);
   errands_task_list_item_save_now(list);
   return list;
 }
@@ -248,7 +250,7 @@ void errands_task_list_item_delete(ErrandsTaskListItem *self) {
   errands_data_set_deleted(self->ical, true);
   errands_task_list_item_save(self);
   errands_sync_push_list(self);
-  g_list_store_remove_data(task_lists_model, self);
+  g_list_store_remove_data(ERRANDS_PROJECT(self->project)->model, self);
 }
 
 gboolean errands_task_list_item_delete_completed(ErrandsTaskListItem *self) {

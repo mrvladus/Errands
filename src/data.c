@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Zlib
 
 #include "data.h"
+#include "project.h"
 #include "settings.h"
 #include "state.h"
-#include "sync.h"
 #include "task-list-item.h"
 #include "utils.h"
 
@@ -16,9 +16,9 @@
 
 // ---------- GLOBALS ---------- //
 
-GListStore *task_lists_model = NULL;
+GListStore *projects_model = NULL;
 
-gchar *user_dir, *calendars_dir;
+gchar *user_dir, *projects_dir;
 
 // ---------- PRIVATE FUNCTIONS ---------- //
 
@@ -79,7 +79,7 @@ static void migrate_from_46() {
     gboolean list_synced = json_object_get_boolean_member(list, "synced");
 
     g_autoptr(ErrandsTaskListItem) list_item =
-        errands_task_list_item_create(list_uid, list_name, list_color, list_deleted, list_synced);
+        errands_task_list_item_create(NULL, list_uid, list_name, list_color, list_deleted, list_synced);
 
     // Process tasks
     JsonArray *tasks = json_object_get_array_member(root, "tasks");
@@ -153,31 +153,15 @@ static void migrate_from_46() {
   g_message("User Data: Migrated successfully");
 }
 
-static gint task_lists_sort_func(gconstpointer a, gconstpointer b, gpointer data) {
-  ErrandsTaskListItem *item_a = (ErrandsTaskListItem *)a;
-  ErrandsTaskListItem *item_b = (ErrandsTaskListItem *)b;
-  int pos_a = errands_data_get_position(item_a->ical);
-  int pos_b = errands_data_get_position(item_b->ical);
-
-  if (pos_a > 0 && pos_b <= 0) return -1;
-  if (pos_a <= 0 && pos_b > 0) return 1;
-
-  if (pos_a > 0 && pos_b > 0 && pos_a != pos_b) return (pos_a > pos_b) - (pos_a < pos_b);
-
-  g_autofree gchar *folded1 = g_utf8_casefold(item_a->title, -1);
-  g_autofree gchar *folded2 = g_utf8_casefold(item_b->title, -1);
-
-  return g_utf8_collate(folded1, folded2);
-}
-
 // ---------- PUBLIC FUNCTIONS ---------- //
 
 void errands_data_init() {
-  task_lists_model = g_list_store_new(ERRANDS_TYPE_TASK_LIST_ITEM);
+  g_message("User Data: Init");
+  projects_model = g_list_store_new(ERRANDS_TYPE_PROJECT);
   user_dir = g_build_filename(g_get_user_data_dir(), "errands", NULL);
-  calendars_dir = g_build_filename(user_dir, "calendars", NULL);
+  projects_dir = g_build_filename(user_dir, "projects", NULL);
 
-  g_mkdir_with_parents(calendars_dir, 0755);
+  g_mkdir_with_parents(projects_dir, 0755);
   migrate_from_46();
   create_backup();
 
@@ -185,47 +169,22 @@ void errands_data_init() {
 
   // --- Load lists --- //
 
-  g_autoptr(GDir) dir = g_dir_open(calendars_dir, 0, NULL);
+  g_autoptr(GDir) dir = g_dir_open(projects_dir, 0, NULL);
   if (!dir) return;
-  TIMER_START;
-  const char *filename = NULL;
-  int n = 0;
-  while ((filename = g_dir_read_name(dir))) {
-    if (!g_str_has_suffix(filename, ".ics")) continue;
-    g_autofree gchar *path = g_build_filename(calendars_dir, filename, NULL);
-    g_autoptr(ErrandsTaskListItem) item = errands_task_list_item_load_from_ics(path);
-    if (!item) continue;
-    if (errands_data_get_deleted(item->ical)) {
-      errands_sync_push_list(item);
-      remove(path);
-      continue;
-    }
-    g_list_store_append(task_lists_model, item);
-    g_message("User Data: Loaded calendar: %s", item->uid);
-    n++;
+  const char *project_dir = NULL;
+  while ((project_dir = g_dir_read_name(dir))) {
+    g_autofree gchar *path = g_build_filename(projects_dir, project_dir, NULL);
+    g_autoptr(ErrandsProject) project = errands_project_new_from_path(path);
+    if (!project) continue;
+    g_list_store_append(projects_model, project);
   }
-  errands_data_sort_task_lists();
-  g_message("User Data: Loaded %d task-lists in %f sec.", n, TIMER_ELAPSED_MS);
 }
 
 void errands_data_cleanup(void) {
   g_message("User Data: Cleanup");
   if (user_dir) g_free(user_dir);
-  if (calendars_dir) g_free(calendars_dir);
-  g_list_store_remove_all(task_lists_model);
-  g_object_unref(task_lists_model);
-}
-
-void errands_data_sort_task_lists(void) {
-  g_list_store_sort(task_lists_model, task_lists_sort_func, NULL);
-  guint n_items = g_list_model_get_n_items(G_LIST_MODEL(task_lists_model));
-  for (guint i = 0; i < n_items; i++) {
-    g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(G_LIST_MODEL(task_lists_model), i);
-    int position = i + 1;
-    if (errands_data_get_position(item->ical) == position) continue;
-    errands_data_set_position(item->ical, position);
-    errands_task_list_item_save_now(item);
-  }
+  g_list_store_remove_all(projects_model);
+  g_object_unref(projects_model);
 }
 
 // ---------- PROPERTIES ---------- //

@@ -7,14 +7,12 @@
 #include <glib.h>
 #include <libical/ical.h>
 
-extern GListStore *task_lists_model;
+extern GListStore *projects_model;
 
 // Initialize user data
 void errands_data_init(void);
 // Cleanup user data
 void errands_data_cleanup(void);
-// Sort task lists model
-void errands_data_sort_task_lists(void);
 
 bool errands_data_get_cancelled(icalcomponent *ical);
 bool errands_data_get_deleted(icalcomponent *ical);

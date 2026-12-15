@@ -155,7 +155,7 @@ static void set_property(GObject *object, guint prop_id, const GValue *value, GP
     if (update_task_list_count > 0) break;
     save_and_push(self);
     errands_sidebar_update_filter_rows();
-    errands_sidebar_task_list_update_counter(self->list->uid);
+    errands_task_list_item_update_count(self->list);
     if (state.main_window) {
       errands_task_list_sort(state.main_window->task_list, GTK_SORTER_CHANGE_MORE_STRICT);
       errands_task_list_filter(state.main_window->task_list, GTK_FILTER_CHANGE_MORE_STRICT);
@@ -187,7 +187,7 @@ static void set_property(GObject *object, guint prop_id, const GValue *value, GP
     if (update_task_list_count > 0) break;
     save_and_push(self);
     errands_sidebar_update_filter_rows();
-    errands_sidebar_task_list_update_counter(self->list->uid);
+    errands_task_list_item_update_count(self->list);
     if (state.main_window) errands_task_list_sort(state.main_window->task_list, GTK_SORTER_CHANGE_MORE_STRICT);
     if (state.main_window) errands_task_list_filter(state.main_window->task_list, GTK_FILTER_CHANGE_MORE_STRICT);
   } break;
@@ -799,8 +799,8 @@ bool errands_task_item_move(ErrandsTaskItem *self, ErrandsTaskItem *parent, Erra
   }
   errands_task_list_item_save(list);
   if (old_list != list) {
-    errands_sidebar_task_list_update_counter(old_list->uid);
-    errands_sidebar_task_list_update_counter(list->uid);
+    errands_task_list_item_update_count(old_list);
+    errands_task_list_item_update_count(self->list);
     errands_task_list_item_save(old_list);
   }
   if (parent) errands_task_item_update(parent);

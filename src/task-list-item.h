@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "glib.h"
 #include <gdk/gdk.h>
 #include <gio/gio.h>
+#include <glib.h>
 #include <libical-glib/libical-glib.h>
 
 #define ERRANDS_TYPE_TASK_LIST_ITEM (errands_task_list_item_get_type())
@@ -13,6 +13,8 @@ G_DECLARE_FINAL_TYPE(ErrandsTaskListItem, errands_task_list_item, ERRANDS, TASK_
 
 struct _ErrandsTaskListItem {
   GObject parent_instance;
+
+  gpointer project; // ErrandsProject
 
   guint save_timeout_id;
 
@@ -26,10 +28,11 @@ struct _ErrandsTaskListItem {
   gint count; // Number of uncompleted tasks
 };
 
-ErrandsTaskListItem *errands_task_list_item_new(icalcomponent *ical);
-ErrandsTaskListItem *errands_task_list_item_create(const char *uid, const char *name, const char *color, bool deleted,
-                                                   bool synced);
-ErrandsTaskListItem *errands_task_list_item_load_from_ics(const char *path);
+ErrandsTaskListItem *errands_task_list_item_new(gpointer project, icalcomponent *ical);
+ErrandsTaskListItem *errands_task_list_item_create(gpointer project, const char *uid, const char *name, const char *color,
+                                                   bool deleted, bool synced);
+ErrandsTaskListItem *errands_task_list_item_load_from_ics(gpointer project, const char *path);
+
 void errands_task_list_item_update_count(ErrandsTaskListItem *self);
 void errands_task_list_item_save(ErrandsTaskListItem *self);
 void errands_task_list_item_save_now(ErrandsTaskListItem *self);

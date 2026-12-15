@@ -6,6 +6,7 @@
 #include "sidebar.h"
 #include "state.h"
 #include "task-item.h"
+#include "task-list-item.h"
 #include "task-list.h"
 #include "task-parser.h"
 #include "task-properties.h"
@@ -393,8 +394,8 @@ static void on_cancel_action_cb(GSimpleAction *action, GVariant *param, ErrandsT
 static void on_delete_action_cb(GSimpleAction *action, GVariant *param, ErrandsTask *self) {
   const char *list_uid = errands_task_item_get_list(self->item)->uid;
   errands_task_item_delete(self->item, ERRANDS_DELETION_FILTER_ANY);
+  errands_task_list_item_update_count(errands_task_item_get_list(self->item));
   errands_sidebar_update_filter_rows();
-  errands_sidebar_task_list_update_counter(list_uid);
   errands_task_list_update(state.main_window->task_list);
 }
 
@@ -434,7 +435,7 @@ static void on_add_task_action_cb(GSimpleAction *action, GVariant *param, Errand
   gtk_tree_list_row_set_expanded(gtk_tree_expander_get_list_row(GTK_TREE_EXPANDER(self->expander)), true);
   g_object_set(self->buffer, "text", "", NULL);
   errands_sidebar_update_filter_rows();
-  errands_sidebar_task_list_update_counter(errands_task_item_get_list(self->item)->uid);
+  errands_task_list_item_update_count(errands_task_item_get_list(self->item));
 }
 
 // ---------- CALLBACKS ---------- //
