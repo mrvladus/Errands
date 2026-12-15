@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: errands\n"
 "Report-Msgid-Bugs-To: https://github.com/mrvladus/Errands/issues\n"
-"POT-Creation-Date: 2026-12-08 17:50+0000\n"
-"PO-Revision-Date: 2026-12-11 07:03+0100\n"
+"POT-Creation-Date: 2026-12-13 15:26+0000\n"
+"PO-Revision-Date: 2026-12-15 07:28+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <(nothing)>\n"
 "Language: ka\n"
@@ -30,49 +30,49 @@ msgstr "ეკატერინე პაპავა"
 msgid "Select Color"
 msgstr "ფერის არჩევა"
 
-#: ../src/rrule-row.c:178 ../src/task-item.c:968
+#: ../src/rrule-row.c:178 ../src/task-item.c:923
 #, c-format
 msgid "Every second"
 msgid_plural "Every %d seconds"
 msgstr[0] "ყოველ წამში"
 msgstr[1] "ყოველ %d წამში"
 
-#: ../src/rrule-row.c:178 ../src/task-item.c:969
+#: ../src/rrule-row.c:178 ../src/task-item.c:924
 #, c-format
 msgid "Every minute"
 msgid_plural "Every %d minutes"
 msgstr[0] "ყოველ წუთში"
 msgstr[1] "ყოველ %d წუთში"
 
-#: ../src/rrule-row.c:179 ../src/task-item.c:970
+#: ../src/rrule-row.c:179 ../src/task-item.c:925
 #, c-format
 msgid "Every hour"
 msgid_plural "Every %d hours"
 msgstr[0] "ყოველ საათში"
 msgstr[1] "ყოველ %d საათში"
 
-#: ../src/rrule-row.c:179 ../src/task-item.c:971
+#: ../src/rrule-row.c:179 ../src/task-item.c:926
 #, c-format
 msgid "Every day"
 msgid_plural "Every %d days"
 msgstr[0] "ყოველდღე"
 msgstr[1] "ყოველ %d დღეში"
 
-#: ../src/rrule-row.c:180 ../src/task-item.c:972
+#: ../src/rrule-row.c:180 ../src/task-item.c:927
 #, c-format
 msgid "Every week"
 msgid_plural "Every %d weeks"
 msgstr[0] "ყოველ კვირაში"
 msgstr[1] "ყოველ %d კვირაში"
 
-#: ../src/rrule-row.c:180 ../src/task-item.c:973
+#: ../src/rrule-row.c:180 ../src/task-item.c:928
 #, c-format
 msgid "Every month"
 msgid_plural "Every %d months"
 msgstr[0] "ყოველ თვეში"
 msgstr[1] "ყოველ %d თვეში"
 
-#: ../src/rrule-row.c:181 ../src/task-item.c:974
+#: ../src/rrule-row.c:181 ../src/task-item.c:929
 #, c-format
 msgid "Every year"
 msgid_plural "Every %d years"
@@ -88,101 +88,98 @@ msgstr "უსასრულოდ გამეორება"
 msgid "Repeat %zu times"
 msgstr "გამეორება %zu-ჯერ"
 
-#: ../src/sidebar.c:335
+#: ../src/sidebar.c:358
 msgid "Only .ics files are supported"
 msgstr "მხარდაჭერილია, მხოლოდ, .ics ფაილები"
 
-#: ../src/sidebar.c:340
+#: ../src/sidebar.c:363
 msgid "Can't load list. It's incorrect or already exists"
 msgstr "სიის ჩატვირთვა შეუძლებელია. ის არასწორია ან უკვე არსებობს"
 
-#: ../src/sync.c:331
+#: ../src/sync.c:332
 #, c-format
 msgid "Added remote task list: %s"
 msgstr "დაშორებული ამოცანების სია დაემატა: %s"
 
-#: ../src/sync.c:633
+#: ../src/sync.c:634
 msgid "Sync Failed"
 msgstr "სინქრონიზაცია ჩავარდა"
 
-#: ../src/task.c:120
+#: ../src/task.c:122
 msgctxt "Start date"
 msgid "Start"
 msgstr "დაწყება"
 
-#: ../src/task.c:138
+#: ../src/task.c:140
 msgctxt "Due date"
 msgid "Due"
 msgstr "ვადა"
 
-#: ../src/task.c:370
+#: ../src/task.c:374
 msgid "Copied to Clipboard"
 msgstr "დაკოპირდა გაცვლის ბაფერში"
 
-#: ../src/task.c:402
+#: ../src/task.c:406
 msgid "Failed to Export"
 msgstr "გატანა ვერ მოხერხდა"
 
-#: ../src/task.c:405 ../src/task-list.c:349
+#: ../src/task.c:409 ../src/task-list.c:353
 msgid "Exported"
 msgstr "გატანილია"
 
-#: ../src/task-item.c:820
+#: ../src/task-item.c:775
 msgid "Can't make task a sub-task of itself."
 msgstr "ამოცანას თავისი თავის ქვეამოცანად ვერ დააყენებთ."
 
-#: ../src/task-item.c:933
+#: ../src/task-item.c:888
 msgctxt "Priority"
 msgid "High"
 msgstr "მაღალი"
 
-#: ../src/task-item.c:934
+#: ../src/task-item.c:889
 msgctxt "Priority"
 msgid "Medium"
 msgstr "საშუალო"
 
-#: ../src/task-item.c:935
+#: ../src/task-item.c:890
 msgctxt "Priority"
 msgid "Low"
 msgstr "დაბალი"
 
-#: ../src/task-item.c:936
+#: ../src/task-item.c:891
 msgctxt "Priority"
 msgid "None"
 msgstr "არცერთი"
 
-#: ../src/task-item.c:985
+#: ../src/task-item.c:940
 #, c-format
 msgid " until %s"
 msgstr " %s-მდე"
 
-#: ../src/task-item.c:986
+#: ../src/task-item.c:941
 #, c-format
 msgid " once"
 msgid_plural " %d times"
 msgstr[0] " ერთხელ"
 msgstr[1] " %d-ჯერ"
 
-#: ../src/task-list.c:338 ../src/task-list.c:343
+#: ../src/task-list.c:342 ../src/task-list.c:347
 msgid "Export failed"
 msgstr "გატანის შეცდომა"
 
-#: ../src/task-list.c:369 ../src/task-list.c:381
+#: ../src/task-list.c:373 ../src/task-list.c:384
 msgid "No tasks to delete"
 msgstr "წასაშლელი ამოცანები არ არის"
 
-#: ../src/task-list.c:374 ../src/task-list.c:386
-#, c-format
-msgid "Deleted %d task"
-msgid_plural "Deleted %d tasks"
-msgstr[0] "წაიშალა %d ამოცანა"
-msgstr[1] "წაიშალა %d ამოცანა"
+#: ../src/task-list.c:377 ../src/task-list.c:388
+msgid "Tasks deleted"
+msgstr "დავალებები წაიშალა"
 
-#: ../src/task-list.c:533 ../src/sidebar.blp:137
+#: ../src/task-list.c:535 ../src/sidebar.blp:138
 msgid "All Tasks"
 msgstr "ყველა ამოცანა"
 
-#: ../src/task-list.c:537 ../src/sidebar.blp:153
+#: ../src/task-list.c:539 ../src/sidebar.blp:154
 msgid "Tasks for Today"
 msgstr "დღევანდელი ამოცანები"
 
@@ -234,7 +231,7 @@ msgstr "დარწმუნებული ბრძანდებით?"
 msgid "Cancel"
 msgstr "გაუქმება"
 
-#: ../src/delete-list-dialog.blp:13 ../src/task.blp:174
+#: ../src/delete-list-dialog.blp:13 ../src/task.blp:186
 msgid "Delete"
 msgstr "წაშლა"
 
@@ -246,7 +243,7 @@ msgstr "სახელის შეცვლა"
 msgid "New List Name"
 msgstr "ახალი სიის სახელი"
 
-#: ../src/rrule-row.blp:7 ../src/task.blp:255
+#: ../src/rrule-row.blp:7 ../src/task.blp:267
 msgid "Repeat"
 msgstr "გამეორება"
 
@@ -391,39 +388,47 @@ msgid "Dark"
 msgstr "მუქი"
 
 #: ../src/settings-dialog.blp:43
+msgid "Tasks"
+msgstr "ამოცანები"
+
+#: ../src/settings-dialog.blp:46
+msgid "Subtasks inherit parent color"
+msgstr "ქვედავალებები მემკვიდრეობით იღებენ მშობლის ფერს"
+
+#: ../src/settings-dialog.blp:51
 msgid "Miscellaneous"
 msgstr "სხვადასხვა"
 
-#: ../src/settings-dialog.blp:48
+#: ../src/settings-dialog.blp:56
 msgid "Run in the Background"
 msgstr "ფონად გაშვება"
 
-#: ../src/settings-dialog.blp:58 ../src/shortcuts-dialog.blp:79
+#: ../src/settings-dialog.blp:66 ../src/shortcuts-dialog.blp:79
 #: ../src/sidebar.blp:87 ../src/sidebar.blp:122
 msgid "Sync"
 msgstr "სინქრონიზაცია"
 
-#: ../src/settings-dialog.blp:61
+#: ../src/settings-dialog.blp:69
 msgid "Enabled"
 msgstr "ჩართულია"
 
-#: ../src/settings-dialog.blp:65
+#: ../src/settings-dialog.blp:73
 msgid "Sync Interval"
 msgstr "სინქრონიზაციის ინტერვალი"
 
-#: ../src/settings-dialog.blp:66
+#: ../src/settings-dialog.blp:74
 msgid "Seconds between pulling events from the server"
 msgstr "წამები სერვერიდან მოვლენების მიღებებს შორის"
 
-#: ../src/settings-dialog.blp:78
+#: ../src/settings-dialog.blp:86
 msgid "CalDAV Server URL"
 msgstr "CalDAV სერვერის URL"
 
-#: ../src/settings-dialog.blp:84
+#: ../src/settings-dialog.blp:92
 msgid "Username"
 msgstr "მომხმარებლის სახელი"
 
-#: ../src/settings-dialog.blp:90
+#: ../src/settings-dialog.blp:98
 msgid "Password"
 msgstr "პაროლი"
 
@@ -515,25 +520,33 @@ msgstr "კლავიატურის მალსახმობები"
 msgid "About Errands"
 msgstr "Errands-ის შესახებ"
 
-#: ../src/sidebar.blp:136
+#: ../src/sidebar.blp:137
 msgctxt "All Tasks"
 msgid "All"
 msgstr "ყველა"
 
-#: ../src/sidebar.blp:152
+#: ../src/sidebar.blp:153
 msgctxt "Tasks for Today"
 msgid "Today"
 msgstr "დღეს"
 
-#: ../src/sidebar.blp:169
+#: ../src/sidebar.blp:170
 msgid "Task Lists"
 msgstr "ამოცანების სიები"
 
 #: ../src/sidebar.blp:174
+msgid "Move Up"
+msgstr "აწევა"
+
+#: ../src/sidebar.blp:179
+msgid "Move Down"
+msgstr "ჩამოწევა"
+
+#: ../src/sidebar.blp:187
 msgid "No Task Lists"
 msgstr "ამოცანების სიები არ არის"
 
-#: ../src/sidebar.blp:175
+#: ../src/sidebar.blp:188
 msgid "Create new or import “.ics”"
 msgstr "ახლის შექმნა ან „.ics“-ის იმპორტი"
 
@@ -549,82 +562,81 @@ msgstr "შესრულების გადართვა"
 msgid "Restore"
 msgstr "აღდგენა"
 
-#: ../src/task.blp:88
-msgid "Open Properties"
-msgstr "თვისებების გახსნა"
+#: ../src/task.blp:89
+msgid ""
+"<i>Left-Click</i>: Open Properties\n"
+"<i>Middle-Click</i>: Open Tags\n"
+"<i>Right-Click</i>: Open Notes"
+msgstr ""
+"<i>მარცხენა წკაპი</i>: თვისებების გახსნა\n"
+"<i>შუა წკაპი</i>: ჭდეების გახსნა\n"
+"<i>მარჯვენა წკაპი</i>: შენიშვნების გახსნა"
 
-#: ../src/task.blp:124
+#: ../src/task.blp:136
 msgid "Uncompleted Sub-Tasks"
 msgstr "დაუსრულებელი ქვეამოცანები"
 
-#: ../src/task.blp:134
+#: ../src/task.blp:146
 msgid "Toggle Sub-Tasks Entry"
 msgstr "ქვეამოცანების შეყვანის გადართვა"
 
-#: ../src/task.blp:149
+#: ../src/task.blp:161
 msgid "Task Menu"
 msgstr "ამოცანების მენიუ"
 
-#: ../src/task.blp:158 ../src/task-properties.blp:21
+#: ../src/task.blp:170 ../src/task-properties.blp:21
 msgid "Properties"
 msgstr "თვისებები"
 
-#: ../src/task.blp:159 ../src/task.blp:261 ../src/task-properties.blp:131
+#: ../src/task.blp:171 ../src/task.blp:273 ../src/task-properties.blp:131
 msgid "Notes"
 msgstr "შენიშვნები"
 
-#: ../src/task.blp:160 ../src/task-properties.blp:158
+#: ../src/task.blp:172 ../src/task-properties.blp:158
 msgid "Tags"
 msgstr "ჭდეები"
 
-#: ../src/task.blp:164
+#: ../src/task.blp:176
 msgid "Edit Text"
 msgstr "ტექსტის ჩასწორება"
 
-#: ../src/task.blp:165
+#: ../src/task.blp:177
 msgid "Copy Text"
 msgstr "ტექსტის კოპირება"
 
-#: ../src/task.blp:169 ../src/task-list.blp:129
+#: ../src/task.blp:181 ../src/task-list.blp:129
 msgid "Export as \".ics\""
 msgstr "ექსპორტი „.ics“ ფორმატში"
 
-#: ../src/task.blp:173
+#: ../src/task.blp:185
 msgid "Cancel / Restore"
 msgstr "გაუქმება / აღდგენა"
 
-#: ../src/task.blp:208 ../src/task-list.blp:100 ../src/task-properties.blp:71
+#: ../src/task.blp:220 ../src/task-list.blp:100 ../src/task-properties.blp:71
 msgid "Priority"
 msgstr "პრიორიტეტი"
 
-#: ../src/task.blp:223
+#: ../src/task.blp:235
 msgid "Start"
 msgstr "დაწყება"
 
-#: ../src/task.blp:224 ../src/task-list.blp:88 ../src/task-properties.blp:59
+#: ../src/task.blp:236 ../src/task-list.blp:88 ../src/task-properties.blp:59
 msgid "Start Date"
 msgstr "დაწყების თარიღი"
 
-#: ../src/task.blp:239
+#: ../src/task.blp:251
 msgid "Due"
 msgstr "ვადა"
 
-#: ../src/task.blp:240 ../src/task-list.blp:94 ../src/task-properties.blp:63
+#: ../src/task.blp:252 ../src/task-list.blp:94 ../src/task-properties.blp:63
 msgid "Due Date"
 msgstr "ვადა"
 
-#: ../src/task.blp:271 ../src/task.blp:277 ../src/task-properties.blp:116
+#: ../src/task.blp:283 ../src/task.blp:289 ../src/task-properties.blp:116
 msgid "Attachments"
 msgstr "დანართები"
 
-#: ../src/task.blp:323
-#| msgid ""
-#| "<i>Ctrl+Return</i> - Insert new line\n"
-#| "\n"
-#| "<b>Inline properties syntax:</b>\n"
-#| "\n"
-#| "<b>##tag</b>  Add tag.\n"
-#| "<b>#pN</b>     Set priority. <b>N</b> is number in range <b>0..9</b>."
+#: ../src/task.blp:335
 msgid ""
 "Add new Sub-Task.\n"
 "\n"
@@ -642,9 +654,10 @@ msgstr ""
 "<b>ხაზშივე თვისებების სინტაქსი:</b>\n"
 "\n"
 "<b>##tag</b>  ჭდის დამატება.\n"
-"<b>#pN</b>     პრიორიტეტის დაყენება. <b>N</b> არის რიცხვი შუალედიდან <b>0..9</b>."
+"<b>#pN</b>     პრიორიტეტის დაყენება. <b>N</b> არის რიცხვი შუალედიდან "
+"<b>0..9</b>."
 
-#: ../src/task.blp:356 ../src/task-list.blp:265
+#: ../src/task.blp:368 ../src/task-list.blp:265
 msgid "Add Task"
 msgstr "ახალი ამოცანის დამატება"
 
@@ -800,6 +813,15 @@ msgstr "გვერდითი ზოლი"
 msgid "Content"
 msgstr "შიგთავსი"
 
+#, c-format
+#~ msgid "Deleted %d task"
+#~ msgid_plural "Deleted %d tasks"
+#~ msgstr[0] "წაიშალა %d ამოცანა"
+#~ msgstr[1] "წაიშალა %d ამოცანა"
+
+#~ msgid "Open Properties"
+#~ msgstr "თვისებების გახსნა"
+
 #~ msgid "Add Sub-Task"
 #~ msgstr "ახალი ქვეამოცანის დამატება"
 
@@ -864,7 +886,8 @@ msgstr "შიგთავსი"
 #~ msgstr "CalDAV სერვერთან დაკავშირება ვერ მოხერხდა."
 
 #~ msgid "Failed 3 attempts to sync. Disabling for now."
-#~ msgstr "სინქრონიზაცია 3 მცდელობის შემდეგ ვერ მოხერხდა. ის დროებით გამოირთვება."
+#~ msgstr ""
+#~ "სინქრონიზაცია 3 მცდელობის შემდეგ ვერ მოხერხდა. ის დროებით გამოირთვება."
 
 #~ msgid "Show Notifications"
 #~ msgstr "შეტყობინებების ჩვენება"
