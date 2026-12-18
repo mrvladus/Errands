@@ -449,9 +449,10 @@ static inline icaltimetype icaltime_now() {
 
 // Today's date in the local time zone. icaltime_today() returns the date in UTC, which is
 // yesterday's (east of UTC) or tomorrow's (west of UTC) date for part of the day.
+// Start from icaltime_today() so that everything but the day (DATE type, zeroed time) stays as it was.
 static inline icaltimetype errands_today() {
   g_autoptr(GDateTime) dt = g_date_time_new_now_local();
-  icaltimetype today = icaltime_null_date();
+  icaltimetype today = icaltime_today();
   today.year = g_date_time_get_year(dt);
   today.month = g_date_time_get_month(dt);
   today.day = g_date_time_get_day_of_month(dt);
