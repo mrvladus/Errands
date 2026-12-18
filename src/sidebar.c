@@ -339,7 +339,7 @@ static gboolean on_drop_cb(AdwSidebar *self, guint index, const GValue *value, G
   // Set task due date as today
   if (index == 1) {
     g_message("Sidebar: DND: Set task as today: %s", errands_task_item_get_uid(task));
-    icaltimetype today = icaltime_today();
+    icaltimetype today = errands_today();
     errands_task_item_set_dtend(task, &today);
     on_sidebar_activated_cb(self, 1, NULL);
     return TRUE;
