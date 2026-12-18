@@ -291,7 +291,7 @@ bool errands_data_is_due(icalcomponent *ical) {
   if (icaltime_is_null_time(due_time)) return false;
   bool is_due = false;
   if (icaltime_is_date(due_time)) {
-    icaltimetype today = icaltime_today();
+    icaltimetype today = errands_today();
     is_due = icaltime_compare_date_only(due_time, today) < 1;
   } else {
     icaltimetype now = icaltime_now();

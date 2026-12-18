@@ -447,13 +447,24 @@ static inline icaltimetype icaltime_now() {
   return utc_to_local(icaltime_from_timet_with_zone(g_date_time_to_unix(dt), 0, NULL));
 }
 
+// Today's date in the local time zone. icaltime_today() returns the date in UTC, which is
+// yesterday's (east of UTC) or tomorrow's (west of UTC) date for part of the day.
+static inline icaltimetype errands_today() {
+  g_autoptr(GDateTime) dt = g_date_time_new_now_local();
+  icaltimetype today = icaltime_null_date();
+  today.year = g_date_time_get_year(dt);
+  today.month = g_date_time_get_month(dt);
+  today.day = g_date_time_get_day_of_month(dt);
+  return today;
+}
+
 // RFC 5545 requires DTSTART and DUE of a VTODO to have the same value type (DATE or DATE-TIME),
 // and strict servers (sabre/dav, Baikal) reject the object otherwise with 415.
 // Start for a repeating task that has none. Use the due date when there is one: a start of "today"
 // lies after an overdue due date, and CalDAV servers (sabre/dav, Baikal) reject such a VTODO with 415.
 static inline icaltimetype errands_default_dtstart(const icaltimetype due) {
   if (!icaltime_is_null_date(due)) return due;
-  return icaltime_today();
+  return errands_today();
 }
 
 // Make an existing start match the value type of the due date. Returns true if start was changed.

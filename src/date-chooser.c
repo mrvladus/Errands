@@ -163,7 +163,7 @@ static void on_today_action_cb(GSimpleAction *action, GVariant *param, ErrandsDa
   gtk_calendar_set_date(self->calendar, tomorrow);
   gtk_calendar_set_date(self->calendar, today);
   gtk_popover_popdown(self->date_popover);
-  self->dt = icaltime_today();
+  self->dt = errands_today();
 }
 
 static void on_tomorrow_action_cb(GSimpleAction *action, GVariant *param, ErrandsDateChooser *self) {
@@ -171,7 +171,7 @@ static void on_tomorrow_action_cb(GSimpleAction *action, GVariant *param, Errand
   g_autoptr(GDateTime) tomorrow = g_date_time_add_days(today, 1);
   gtk_calendar_set_date(self->calendar, tomorrow);
   gtk_popover_popdown(self->date_popover);
-  self->dt = icaltime_today();
+  self->dt = errands_today();
   icaltime_adjust(&self->dt, 1, 0, 0, 0);
 }
 
