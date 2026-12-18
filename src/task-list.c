@@ -240,22 +240,24 @@ static int sort_func(ErrandsTaskItem *a, ErrandsTaskItem *b, ErrandsTaskList *se
     return icaltime_compare(creation_date_b, creation_date_a);
   }
   case SORT_TYPE_DUE_DATE: {
-    icaltimetype due_a = errands_task_item_get_dtend(asc_order ? b : a);
-    icaltimetype due_b = errands_task_item_get_dtend(asc_order ? a : b);
+    icaltimetype due_a = errands_task_item_get_dtend(a);
+    icaltimetype due_b = errands_task_item_get_dtend(b);
     bool null_a = icaltime_is_null_time(due_a);
     bool null_b = icaltime_is_null_time(due_b);
+    // Tasks without a date always go last
     if (null_a != null_b) return null_a - null_b;
-    return icaltime_compare(due_a, due_b);
+    return asc_order ? icaltime_compare(due_a, due_b) : icaltime_compare(due_b, due_a);
   }
   case SORT_TYPE_PRIORITY:
     return errands_task_item_get_priority(asc_order ? b : a) - errands_task_item_get_priority(asc_order ? a : b);
   case SORT_TYPE_START_DATE: {
-    icaltimetype start_a = errands_task_item_get_dtstart(asc_order ? b : a);
-    icaltimetype start_b = errands_task_item_get_dtstart(asc_order ? a : b);
+    icaltimetype start_a = errands_task_item_get_dtstart(a);
+    icaltimetype start_b = errands_task_item_get_dtstart(b);
     bool null_a = icaltime_is_null_time(start_a);
     bool null_b = icaltime_is_null_time(start_b);
+    // Tasks without a date always go last
     if (null_a != null_b) return null_a - null_b;
-    return icaltime_compare(start_a, start_b);
+    return asc_order ? icaltime_compare(start_a, start_b) : icaltime_compare(start_b, start_a);
   }
   default: return 0;
   }
