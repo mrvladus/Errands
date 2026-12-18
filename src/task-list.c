@@ -5,6 +5,7 @@
 #include "config.h"
 #include "data.h"
 #include "delete-list-dialog.h"
+#include "project.h"
 #include "rename-list-dialog.h"
 #include "settings.h"
 #include "sidebar.h"
@@ -35,7 +36,7 @@ static void on_task_list_search_cb(ErrandsTaskList *self, GtkSearchEntry *entry)
 static void on_listview_activate_cb(GtkListView *list_view, guint position);
 static void on_show_properties_toggled_cb(ErrandsTaskList *self);
 static void on_filters_changed_cb(GObject *object, GParamSpec *pspec, ErrandsTaskList *self);
-static void on_task_lists_changed_cb(GListModel *lists, guint position, guint removed, guint added, ErrandsTaskList *self);
+static void on_projects_changed_cb(GListModel *projects, guint position, guint removed, guint added, ErrandsTaskList *self);
 
 static void on_focus_entry_action_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
 static void on_action_add_task_cb(GSimpleAction *action, GVariant *param, ErrandsTaskList *self);
@@ -139,9 +140,9 @@ static void errands_task_list_init(ErrandsTaskList *self) {
   gtk_search_bar_connect_entry(GTK_SEARCH_BAR(self->search_bar), GTK_EDITABLE(self->search_entry));
 
   self->toplevel_tasks_models = g_list_store_new(G_TYPE_LIST_MODEL);
-  // on_task_lists_changed_cb(G_LIST_MODEL(projects_model), 0, 0, g_list_model_get_n_items(G_LIST_MODEL(projects_model)), self);
-  // Lists added later (by sync or by the user) must show up in "All" and "Today" too
-  // g_signal_connect_object(projects_model, "items-changed", G_CALLBACK(on_task_lists_changed_cb), self, 0);
+  // Track projects and their task lists
+  on_projects_changed_cb(NULL, 0, 0, 0, self); // Populate initial models
+  g_signal_connect_object(projects_model, "items-changed", G_CALLBACK(on_projects_changed_cb), self, 0);
   self->all_tasks_model = gtk_flatten_list_model_new(G_LIST_MODEL(self->toplevel_tasks_models));
   self->today_filter = GTK_FILTER(gtk_custom_filter_new((GtkCustomFilterFunc)today_filter_func, self, NULL));
   self->today_model = gtk_filter_list_model_new(G_LIST_MODEL(self->all_tasks_model), g_object_ref(self->today_filter));
@@ -630,14 +631,22 @@ void errands_task_list_filter(ErrandsTaskList *self, GtkFilterChange change) {
 
 // ---------- CALLBACKS ---------- //
 
-// Mirror task_lists_model into toplevel_tasks_models, which feeds the "All" and "Today" pages
-static void on_task_lists_changed_cb(GListModel *lists, guint position, guint removed, guint added, ErrandsTaskList *self) {
+// Rebuild the flat collection of task models from all projects
+static void on_projects_changed_cb(GListModel *projects, guint position, guint removed, guint added, ErrandsTaskList *self) {
   g_autoptr(GPtrArray) tasks = g_ptr_array_new_with_free_func(g_object_unref);
-  for (guint i = position; i < position + added; i++) {
-    g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(lists, i);
-    g_ptr_array_add(tasks, g_object_ref(item->tasks));
+  // Reconnect to project task-list models
+  for (guint i = 0; i < g_list_model_get_n_items(G_LIST_MODEL(projects_model)); i++) {
+    g_autoptr(ErrandsProject) project = g_list_model_get_item(G_LIST_MODEL(projects_model), i);
+    g_signal_handlers_disconnect_by_func(project->model, on_projects_changed_cb, self);
+    g_signal_connect_object(project->model, "items-changed", G_CALLBACK(on_projects_changed_cb), self, 0);
+    // Collect task models from this project
+    for (guint j = 0; j < g_list_model_get_n_items(G_LIST_MODEL(project->model)); j++) {
+      g_autoptr(ErrandsTaskListItem) item = g_list_model_get_item(G_LIST_MODEL(project->model), j);
+      g_ptr_array_add(tasks, g_object_ref(item->tasks));
+    }
   }
-  g_list_store_splice(self->toplevel_tasks_models, position, removed, tasks->pdata, tasks->len);
+  g_list_store_splice(self->toplevel_tasks_models, 0, g_list_model_get_n_items(G_LIST_MODEL(self->toplevel_tasks_models)),
+                      tasks->pdata, tasks->len);
 }
 
 static void on_buffer_changed_cb(ErrandsTaskList *self, GtkTextBuffer *buffer) {
