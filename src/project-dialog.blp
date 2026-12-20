@@ -1,0 +1,66 @@
+// Copyright (c) 2026 Vlad Krupinskii <vladkrupinskii@gmail.com>
+// SPDX-License-Identifier: Zlib
+using Gtk 4.0;
+using Adw 1;
+
+template $ErrandsProjectDialog: Adw.Dialog {
+  content-width: 360;
+  width-request: 360;
+  follows-content-size: true;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        Adw.EntryRow {
+          title: _("Project Name");
+        }
+
+        Adw.ComboRow {
+          title: _("Type");
+          subtitle: _("Project can be local or synced with CalDAV server");
+          selected: bind template.type bidirectional;
+
+          model: StringList {
+            strings [
+              _("Local"),
+              _("CalDAV"),
+            ]
+          };
+        }
+
+        Adw.EntryRow url_row {
+          title: _("Server URL");
+          text: bind template.url bidirectional;
+        }
+
+        Adw.EntryRow username_row {
+          title: _("Username");
+          text: bind template.username bidirectional;
+        }
+
+        Adw.PasswordEntryRow password_row {
+          title: _("Password");
+          text: bind template.password bidirectional;
+        }
+
+        Adw.PasswordEntryRow oauth_row {
+          title: _("OAuth Token");
+          text: bind template.oauth bidirectional;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        Adw.ButtonRow {
+          title: _("Save");
+
+          styles [
+            "suggested-action",
+          ]
+        }
+      }
+    };
+  }
+}
