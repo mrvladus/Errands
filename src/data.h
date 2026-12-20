@@ -8,6 +8,7 @@
 #include <libical/ical.h>
 
 extern GListStore *projects_model;
+extern gchar *user_dir, *projects_dir;
 
 // Initialize user data
 void errands_data_init(void);

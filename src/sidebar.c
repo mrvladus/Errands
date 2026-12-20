@@ -6,6 +6,7 @@
 #include "color-button.h"
 #include "config.h"
 #include "data.h"
+#include "project-dialog.h"
 #include "project.h"
 #include "settings-dialog.h"
 #include "settings.h"
@@ -27,6 +28,7 @@
 #include <libical/ical.h>
 #include <stdio.h>
 
+static void on_add_project_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
 static void on_import_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
 static void on_move_up_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
 static void on_move_down_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self);
@@ -51,6 +53,7 @@ G_DEFINE_TYPE(ErrandsSidebar, errands_sidebar, ADW_TYPE_BIN)
 
 static void finalize(GObject *gobject) {
   gtk_widget_dispose_template(GTK_WIDGET(gobject), ERRANDS_TYPE_SIDEBAR);
+  g_clear_object(&self->project_dialog);
   G_OBJECT_CLASS(errands_sidebar_parent_class)->finalize(gobject);
 }
 
@@ -112,6 +115,7 @@ static void errands_sidebar_init(ErrandsSidebar *sidebar) {
   gtk_widget_init_template(GTK_WIDGET(self));
 
   self->ag = errands_add_action_group(self, "sidebar");
+  errands_add_action(self->ag, "add-project", on_add_project_action_cb, self, NULL);
   errands_add_action(self->ag, "import", on_import_action_cb, self, NULL);
   errands_add_action(self->ag, "switch-list-prev", on_switch_list_prev_action_cb, self, NULL);
   errands_add_action(self->ag, "switch-list-next", on_switch_list_next_action_cb, self, NULL);
@@ -264,6 +268,11 @@ static void on_import_action_finish_cb(GObject *obj, GAsyncResult *res) {
   errands_sidebar_update_filter_rows();
   errands_settings_set_last_list_uid(state.settings, item->uid);
   errands_sidebar_select_last_opened_page();
+}
+
+static void on_add_project_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self) {
+  if (!self->project_dialog) self->project_dialog = errands_project_dialog_new();
+  errands_project_dialog_show_for_new_project(self->project_dialog);
 }
 
 static void on_import_action_cb(GSimpleAction *action, GVariant *param, ErrandsSidebar *self) {

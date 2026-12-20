@@ -17,6 +17,11 @@ typedef enum {
   ERRANDS_PROJECT_TYPE_CALDAV,
 } ErrandsProjectType;
 
+typedef enum {
+  ERRANDS_PROJECT_AUTH_TYPE_BASIC,
+  ERRANDS_PROJECT_AUTH_TYPE_OAUTH,
+} ErrandsProjectAuthType;
+
 struct _ErrandsProject {
   GObject parent_instance;
 
@@ -28,11 +33,16 @@ struct _ErrandsProject {
   gchar *name;
   ErrandsProjectType type;
   gchar *caldav_url;
+  ErrandsProjectAuthType auth_type;
   gchar *caldav_username;
+  gchar *caldav_password;
+  gchar *caldav_oauth;
   GListStore *model;
 };
 
 ErrandsProject *errands_project_new();
+ErrandsProject *errands_project_new_create(ErrandsProjectType type, const gchar *name, ErrandsProjectAuthType auth_type,
+                                           const gchar *url, const gchar *username, const gchar *password, const gchar *oauth);
 // Load project from the directory containing `errands-project.ini`
 ErrandsProject *errands_project_new_from_path(const gchar *path);
 void errands_project_add(ErrandsProject *self, ErrandsTaskListItem *item);

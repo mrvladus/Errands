@@ -28,6 +28,12 @@ template $ErrandsSidebar: Adw.Bin {
       };
 
       [start]
+      Button {
+        icon-name: "errands-add-symbolic";
+        action-name: "sidebar.add-project";
+      }
+
+      [start]
       MenuButton {
         icon-name: "errands-add-symbolic";
         tooltip-text: _("Add Task List (Ctrl+L)");

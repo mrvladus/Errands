@@ -16,3 +16,5 @@
 #ifndef LOCALE_DIR
 #define LOCALE_DIR ""
 #endif
+
+#define UI_RESOURCE(blp_file_name) RESOURCE_PATH "/ui/" blp_file_name ".ui"

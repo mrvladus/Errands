@@ -20,9 +20,12 @@ enum {
   PROP_UID,
   PROP_NAME,
   PROP_TYPE,
+  PROP_CALDAV_AUTH_TYPE,
   PROP_CALDAV_URL,
   PROP_CALDAV_USERNAME,
-  PROP_CALDAV_MODEL,
+  PROP_CALDAV_PASSWORD,
+  PROP_CALDAV_OAUTH,
+  PROP_MODEL,
 
   N_PROPERTIES,
 };
@@ -32,12 +35,15 @@ static GParamSpec *obj_properties[N_PROPERTIES] = {NULL};
 static void get_property(GObject *object, guint prop_id, GValue *value, GParamSpec *pspec) {
   ErrandsProject *self = ERRANDS_PROJECT(object);
   switch (prop_id) {
+  case PROP_TYPE: g_value_set_uint(value, self->type); break;
   case PROP_UID: g_value_set_string(value, self->uid); break;
   case PROP_NAME: g_value_set_string(value, self->name); break;
-  case PROP_TYPE: g_value_set_uint(value, self->type); break;
+  case PROP_CALDAV_AUTH_TYPE: g_value_set_uint(value, self->auth_type); break;
   case PROP_CALDAV_URL: g_value_set_string(value, self->caldav_url); break;
   case PROP_CALDAV_USERNAME: g_value_set_string(value, self->caldav_username); break;
-  case PROP_CALDAV_MODEL: g_value_set_pointer(value, self->model); break;
+  case PROP_CALDAV_PASSWORD: g_value_set_string(value, self->caldav_password); break;
+  case PROP_CALDAV_OAUTH: g_value_set_string(value, self->caldav_oauth); break;
+  case PROP_MODEL: g_value_set_pointer(value, self->model); break;
   default: G_OBJECT_WARN_INVALID_PROPERTY_ID(object, prop_id, pspec); break;
   }
 }
@@ -45,11 +51,14 @@ static void get_property(GObject *object, guint prop_id, GValue *value, GParamSp
 static void set_property(GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec) {
   ErrandsProject *self = ERRANDS_PROJECT(object);
   switch (prop_id) {
+  case PROP_TYPE: self->type = g_value_get_uint(value); break;
   case PROP_UID: errands_util_replace_string(&self->uid, g_value_get_string(value)); break;
   case PROP_NAME: errands_util_replace_string(&self->name, g_value_get_string(value)); break;
-  case PROP_TYPE: self->type = g_value_get_uint(value); break;
+  case PROP_CALDAV_AUTH_TYPE: self->auth_type = g_value_get_uint(value); break;
   case PROP_CALDAV_URL: errands_util_replace_string(&self->caldav_url, g_value_get_string(value)); break;
   case PROP_CALDAV_USERNAME: errands_util_replace_string(&self->caldav_username, g_value_get_string(value)); break;
+  case PROP_CALDAV_PASSWORD: errands_util_replace_string(&self->caldav_password, g_value_get_string(value)); break;
+  case PROP_CALDAV_OAUTH: errands_util_replace_string(&self->caldav_oauth, g_value_get_string(value)); break;
   default: G_OBJECT_WARN_INVALID_PROPERTY_ID(object, prop_id, pspec); break;
   }
 }
@@ -59,6 +68,10 @@ static void finalize(GObject *gobject) {
   g_clear_pointer(&self->path, g_free);
   g_clear_pointer(&self->config_path, g_free);
   g_clear_pointer(&self->name, g_free);
+  g_clear_pointer(&self->caldav_url, g_free);
+  g_clear_pointer(&self->caldav_username, g_free);
+  g_clear_pointer(&self->caldav_password, g_free);
+  g_clear_pointer(&self->caldav_oauth, g_free);
   g_list_store_remove_all(self->model);
   g_clear_object(&self->model);
   G_OBJECT_CLASS(errands_project_parent_class)->finalize(gobject);
@@ -74,10 +87,16 @@ static void errands_project_class_init(ErrandsProjectClass *class) {
   obj_properties[PROP_NAME] = g_param_spec_string("name", "Name", "Project Name", NULL, G_PARAM_READWRITE);
   obj_properties[PROP_TYPE] =
       g_param_spec_uint("type", "Type", "Project Type", 0, G_MAXUINT, ERRANDS_PROJECT_TYPE_LOCAL, G_PARAM_READWRITE);
+  obj_properties[PROP_CALDAV_AUTH_TYPE] = g_param_spec_uint("caldav-auth-type", "Auth Type", "Auth Type", 0, G_MAXUINT,
+                                                            ERRANDS_PROJECT_AUTH_TYPE_BASIC, G_PARAM_READWRITE);
   obj_properties[PROP_CALDAV_URL] = g_param_spec_string("caldav-url", "CalDAV URL", "CalDAV URL", NULL, G_PARAM_READWRITE);
   obj_properties[PROP_CALDAV_USERNAME] =
       g_param_spec_string("caldav-username", "CalDAV Username", "CalDAV Username", NULL, G_PARAM_READWRITE);
-  obj_properties[PROP_CALDAV_MODEL] = g_param_spec_pointer("model", "Task Lists Model", "Task Lists Model", G_PARAM_READABLE);
+  obj_properties[PROP_CALDAV_PASSWORD] =
+      g_param_spec_string("caldav-password", "CalDAV Password", "CalDAV Password", NULL, G_PARAM_READWRITE);
+  obj_properties[PROP_CALDAV_OAUTH] =
+      g_param_spec_string("caldav-oauth", "CalDAV OAuth", "CalDAV OAuth", NULL, G_PARAM_READWRITE);
+  obj_properties[PROP_MODEL] = g_param_spec_pointer("model", "Task Lists Model", "Task Lists Model", G_PARAM_READABLE);
 
   g_object_class_install_properties(object_class, N_PROPERTIES, obj_properties);
 }
@@ -102,6 +121,22 @@ static gint sort_func(gconstpointer a, gconstpointer b, gpointer data) {
 }
 
 // ---------- PUBLIC ---------- //
+
+ErrandsProject *errands_project_new_create(ErrandsProjectType type, const gchar *name, ErrandsProjectAuthType auth_type,
+                                           const gchar *url, const gchar *username, const gchar *password, const gchar *oauth) {
+  ErrandsProject *self = errands_project_new();
+  self->uid = g_uuid_string_random();
+  self->path = g_build_path(projects_dir, self->uid, NULL);
+  self->config_path = g_build_path(self->path, "errands-project.ini", NULL);
+  self->type = type;
+  self->name = g_strdup(name);
+  self->caldav_url = g_strdup(url);
+  self->caldav_username = g_strdup(username);
+  self->caldav_password = g_strdup(password);
+  self->caldav_oauth = g_strdup(oauth);
+
+  return self;
+}
 
 ErrandsProject *errands_project_new_from_path(const gchar *path) {
   g_assert_nonnull(path);
